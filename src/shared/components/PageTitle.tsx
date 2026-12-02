@@ -5,7 +5,7 @@ const PageTitle = memo(
       const memoizedTitle = useMemo(() => {
          const isValid = ['string', 'number'].includes(typeof title);
          const newTitle = isValid ? title : '';
-         const memoizedTitle = `IIV — ${newTitle}`;
+         const memoizedTitle = `React default app — ${newTitle}`;
          return memoizedTitle;
       }, [title]);
       return (
