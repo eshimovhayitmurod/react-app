@@ -22,6 +22,7 @@ const useDropdown = ({ disabled = false, listRef }: TimeDropdownProps) => {
    const [activeIndex, setActiveIndex] = useState<number | null>(0);
    const { refs, floatingStyles, context } = useFloating({
       open,
+      transform: false,
       whileElementsMounted: autoUpdate,
       onOpenChange: open => {
          setOpen(open);
@@ -32,11 +33,10 @@ const useDropdown = ({ disabled = false, listRef }: TimeDropdownProps) => {
          flip({ fallbackAxisSideDirection: 'end' }),
          shift(),
          size({
-            apply({ rects, elements, availableHeight }) {
+            apply({ rects, elements }) {
                Object.assign(elements.floating.style, {
-                  maxHeight: `${availableHeight}px`,
-                  minWidth: `${rects.reference.width}px`,
-                  width: `${rects.reference.width}px`,
+                  minWidth: `${rects?.reference?.width}px`,
+                  width: `${rects?.reference?.width}px`,
                });
             },
          }),

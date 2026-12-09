@@ -24,6 +24,7 @@ const useDropdown = ({
    const [open, setOpen] = useState(false);
    const { refs, floatingStyles, context } = useFloating({
       open,
+      transform: false,
       whileElementsMounted: autoUpdate,
       onOpenChange: open => {
          const calendar = value?.length === 10 ? new Date(value) : new Date();

@@ -69,7 +69,7 @@ const Option = memo(
             })}
             aria-disabled={disabled}
             aria-selected={isSelected}
-            className='flex min-h-9 h-auto w-full max-w-full items-center justify-between rounded-[7px] border-none py-1 pr-2 pl-3 text-(--option-color) outline-none cursor-pointer aria-disabled:cursor-not-allowed aria-disabled:text-(--option-disabled-color)'
+            className='flex min-h-9 [@media(max-width:576px)]:min-h-11 h-auto w-full max-w-full items-center justify-between rounded-[7px] [@media(max-width:576px)]:rounded-[10px] border-none py-1 pr-2 pl-3 text-(--option-color) outline-none cursor-pointer aria-disabled:cursor-not-allowed aria-disabled:text-(--option-disabled-color)'
             data-cy={dataCYName}
             role='option'
             style={{ background }}

@@ -1,8 +1,14 @@
-import { FloatingFocusManager, FloatingPortal } from '@floating-ui/react';
+import {
+   FloatingFocusManager,
+   FloatingOverlay,
+   FloatingPortal,
+   useTransitionStyles,
+} from '@floating-ui/react';
 import type { Dispatch, SetStateAction } from 'react';
 import { useMemo } from 'react';
 import Calendar from 'react-calendar';
 import { dropdownMenuClass } from '../classNames';
+import useMediaQuery from '../hooks/useMediaQuery';
 import Next from '../Icons/Next';
 import Prev from '../Icons/Prev';
 import type { FormInputProps } from '../types';
@@ -79,11 +85,19 @@ const Menu = ({
    max,
    min,
    onChange,
-   open = false,
    refs,
    setCalendar,
    setOpen,
 }: MenuProps) => {
+   const { isMobile } = useMediaQuery();
+   const { isMounted, styles: transitionStyles } = useTransitionStyles(
+      context,
+      {
+         duration: isMobile ? 300 : 0,
+         initial: { opacity: 0, transform: 'translateY(100%)' },
+         open: { opacity: 1, transform: 'translateY(0)' },
+      },
+   );
    const language = 'en';
    const days = useMemo(() => {
       const days = locales?.[language]?.days ?? [];
@@ -94,8 +108,9 @@ const Menu = ({
       return months;
    }, [language]);
    return (
-      open && (
+      isMounted && (
          <FloatingPortal id={import.meta.env.VITE_FLOATING_UI_PORTAL_ID}>
+            <FloatingOverlay className='hidden z-40 bg-[#00000066] [@media(max-width:576px)]:block' />
             <FloatingFocusManager
                context={context}
                initialFocus={-1}
@@ -103,11 +118,14 @@ const Menu = ({
             >
                <div
                   {...getFloatingProps()}
-                  className={dropdownMenuClass()}
+                  className={dropdownMenuClass(
+                     '[@media(max-width:576px)]:fixed! [@media(max-width:576px)]:left-3! [@media(max-width:576px)]:right-3! [@media(max-width:576px)]:top-auto! [@media(max-width:576px)]:bottom-3! [@media(max-width:576px)]:z-50 [@media(max-width:576px)]:w-auto! [@media(max-width:576px)]:max-w-none [@media(max-width:576px)]:rounded-[20px]! [@media(min-width:577px)]:transform-none! [@media(min-width:577px)]:opacity-100! [@media(min-width:577px)]:transition-none!',
+                  )}
                   ref={node => refs?.setFloating(node)}
-                  style={floatingStyles}
+                  style={{ ...floatingStyles, ...transitionStyles }}
                >
-                  <div className='rounded-[14px] p-3'>
+                  <div className='rounded-[14px] p-3 [@media(max-width:576px)]:p-4 [@media(max-width:576px)]:pt-3'>
+                     <div className='mx-auto mb-3 hidden h-1 w-16 rounded-full bg-[#d9d9d9] [@media(max-width:576px)]:block' />
                      <div className='calendar-wrapper'>
                         <Calendar
                            formatMonth={(_: string | undefined, date: Date) =>

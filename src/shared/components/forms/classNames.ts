@@ -241,8 +241,9 @@ export const dropdownTriggerIconClass = ({ disabled = false, size = 'md' }) => {
       },
    );
 };
-export const dropdownMenuClass = () => {
+export const dropdownMenuClass = (className?: string) => {
    return clsx(
+      className,
       'rounded-[14px] outline-none! bg-(--color-input-menu-bg-color) text-(--option-color) shadow-(--dropdown-menu-shadow)',
    );
 };

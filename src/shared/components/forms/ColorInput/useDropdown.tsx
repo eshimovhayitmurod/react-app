@@ -13,11 +13,11 @@ import { useState } from 'react';
 type ColorDropdownProps = {
    disabled?: boolean;
 };
-
 const useDropdown = ({ disabled = false }: ColorDropdownProps) => {
    const [open, setOpen] = useState(false);
    const { refs, floatingStyles, context } = useFloating({
       open,
+      transform: false,
       whileElementsMounted: autoUpdate,
       onOpenChange: setOpen,
       middleware: [
