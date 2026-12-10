@@ -1,6 +1,6 @@
 'use client';
-import { changeTheme } from '@shared/store/ui';
 import { ThemeType } from '@shared/constants/themes';
+import { changeTheme } from '@shared/store/ui';
 import { useCallback, useEffect, useRef } from 'react';
 import { flushSync } from 'react-dom';
 import { useTranslation } from 'react-i18next';
