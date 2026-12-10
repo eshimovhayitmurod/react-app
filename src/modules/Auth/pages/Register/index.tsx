@@ -30,7 +30,7 @@ const Register = () => {
    const [form, setForm] = useState<RegisterFormType>(defaultForm);
    const [loading, setLoading] = useState(false);
    const { password_confirm, username, password, role } = form;
-   const { roles, roleOption } = useRoles({ filter: 'register', role });
+   const { roles, roleOption } = useRoles({ role });
    const register = (e: React.FormEvent<HTMLFormElement>) => {
       e.preventDefault();
       const zodResponse = registerValidationSchema.safeParse(form);
@@ -100,7 +100,7 @@ const Register = () => {
                         disabled={loading}
                         error={errors?.role}
                         options={roles}
-                        searchable={false}
+                        // searchable={false}
                         value={roleOption}
                         onChange={selected => {
                            setErrors(errors => ({ ...errors, role: '' }));

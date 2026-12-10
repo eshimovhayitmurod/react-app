@@ -90,6 +90,7 @@ const Select = memo(
             type === 'select' ? filteredOptions : newApiOptions;
          return memoizedOptions;
       }, [options, apiOptions, type, search]);
+      const optionsCount = memoizedOptions?.length;
       const getData = useCallback(
          async ({ search = '', page = 1 }: SelectFilter) => {
             if (abortController?.current) {
@@ -165,11 +166,11 @@ const Select = memo(
          if (page === 1) {
             listRef.current = [];
             listRef.current.null = inputRef.current;
-            for (let i = 0; i < memoizedOptions?.length; i++) {
+            for (let i = 0; i < optionsCount; i++) {
                listRef.current[i] = null;
             }
          }
-      }, [memoizedOptions?.length, listRef, inputRef, page]);
+      }, [optionsCount, listRef, inputRef, page]);
       return (
          <Fragment>
             <Container

@@ -48,6 +48,7 @@ const useDropdown = ({
    }, [options]);
    const { refs, floatingStyles, context } = useFloating({
       open,
+      transform: false,
       whileElementsMounted: autoUpdate,
       onOpenChange: open => {
          setActiveIndex(0);
@@ -61,11 +62,11 @@ const useDropdown = ({
          offset(0),
          flip({ padding: 10 }),
          size({
-            apply({ rects, elements, availableHeight }) {
+            apply({ rects, elements }) {
                Object.assign(elements.floating.style, {
-                  maxHeight: `${availableHeight}px`,
+                  maxWidth: '100%',
                   minWidth: `${rects.reference.width}px`,
-                  width: `${rects.reference.width}px`,
+                  width: `${rects?.reference?.width}px`,
                });
             },
          }),

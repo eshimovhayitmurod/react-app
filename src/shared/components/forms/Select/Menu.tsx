@@ -1,6 +1,12 @@
-import { FloatingFocusManager, FloatingPortal } from '@floating-ui/react';
+import {
+   FloatingFocusManager,
+   FloatingOverlay,
+   FloatingPortal,
+   useTransitionStyles,
+} from '@floating-ui/react';
 import type { KeyboardEvent, RefObject } from 'react';
 import { useCallback, useMemo } from 'react';
+import useMediaQuery from '../hooks/useMediaQuery';
 import InfiniteScroller from './InfiniteScroller';
 import Loading from './Loading';
 import LoadingMore from './LoadingMore';
@@ -66,7 +72,6 @@ const Menu = ({
    noOptionsMessage,
    CustomNoOptions,
    onChange,
-   open = false,
    options,
    refs,
    renderOptionType,
@@ -77,6 +82,7 @@ const Menu = ({
    type = 'select', // select | autocomplete
    value,
 }: MenuProps) => {
+   const { isMobile } = useMediaQuery();
    const hasData = useMemo(() => options?.length > 0, [options]);
    const search = filter?.search;
    const page = filter?.page;
@@ -84,11 +90,24 @@ const Menu = ({
       const memoizedSearchable = type === 'select' ? !!searchable : true;
       return memoizedSearchable;
    }, [searchable, type]);
+   const optionsListHeight = useMemo(() => {
+      const searchHeight = searchable ? 47 : 0;
+      const indicatorHeight = isMobile ? 12 : 0;
+      const height = searchHeight + indicatorHeight;
+      const optionsListHeight = `calc(100% - ${height}px)`;
+      return optionsListHeight;
+   }, [searchable, isMobile]);
    const maxHeight = useMemo(() => {
       const length = options?.length;
+      const indicatorHeight = isMobile ? 12 : 0;
       const searchHeight = searchable ? 47 : 0;
+      const optionsMaxViewCount = isMobile ? 10 : 5;
       const optionsCount =
-         (loading && page === 1) || length === 0 ? 1 : length < 5 ? length : 5;
+         (loading && page === 1) || length === 0
+            ? 1
+            : length < optionsMaxViewCount
+              ? length
+              : optionsMaxViewCount;
       const height =
          renderOptionType === 'default'
             ? CustomNoOptions && !hasData
@@ -97,13 +116,15 @@ const Menu = ({
             : renderOptionType === 'sign'
               ? 74
               : 44;
-      const optionsHeight = height * optionsCount;
-      const padding = 14;
-      const maxHeight = searchHeight + optionsHeight + padding;
+      const optionsHeight = height * optionsCount + 2;
+      const padding = 16;
+      const maxHeight =
+         indicatorHeight + searchHeight + optionsHeight + padding;
       return maxHeight;
    }, [
       CustomNoOptions,
       hasData,
+      isMobile,
       loading,
       options,
       page,
@@ -159,9 +180,18 @@ const Menu = ({
          value,
       ],
    );
+   const { isMounted, styles: transitionStyles } = useTransitionStyles(
+      context,
+      {
+         duration: isMobile ? 300 : 0,
+         initial: { opacity: 0, transform: 'translateY(100%)' },
+         open: { opacity: 1, transform: 'translateY(0)' },
+      },
+   );
    return (
-      open && (
+      isMounted && (
          <FloatingPortal id={import.meta.env.VITE_FLOATING_UI_PORTAL_ID}>
+            <FloatingOverlay className='hidden z-40 bg-[#00000066] [@media(max-width:576px)]:block' />
             <FloatingFocusManager context={context} modal={false}>
                <div
                   {...getFloatingProps({
@@ -171,15 +201,19 @@ const Menu = ({
                         }
                      },
                   })}
-                  className='bg-(--dropdown-menu-bg-color)! rounded-xl border border-(--select-border-color) outline-none! overflow-hidden pb-1.5 shadow-(--dropdown-menu-shadow)'
+                  className='bg-(--dropdown-menu-bg-color)! border-box rounded-[14px] border border-(--select-border-color) outline-none! overflow-hidden pb-2 shadow-(--dropdown-menu-shadow) [@media(max-width:576px)]:min-w-[calc(100%-24px)]! [@media(max-width:576px)]:fixed! [@media(max-width:576px)]:left-3! [@media(max-width:576px)]:right-3! [@media(max-width:576px)]:top-auto! [@media(max-width:576px)]:bottom-3! [@media(max-width:576px)]:z-50 [@media(max-width:576px)]:w-auto! [@media(max-width:576px)]:max-w-none [@media(max-width:576px)]:rounded-[20px]! [@media(min-width:577px)]:transform-none! [@media(min-width:577px)]:opacity-100! [@media(min-width:577px)]:transition-none!'
                   ref={refs?.setFloating}
                   tabIndex={-1}
                   style={{
                      ...floatingStyles,
-                     height: `${maxHeight}px`,
-                     maxHeight: `${maxHeight}px`,
+                     ...transitionStyles,
+                     height: maxHeight,
+                     maxHeight: maxHeight,
                   }}
                >
+                  <div className='pt-2 hidden [@media(max-width:576px)]:block'>
+                     <div className='mx-auto h-1 w-16 rounded-full bg-[#d9d9d9]' />
+                  </div>
                   {memoizedSearchable && (
                      <MenuHeader
                         getData={getData}
@@ -191,18 +225,13 @@ const Menu = ({
                         type={type}
                      />
                   )}
-                  <div
-                     className='pt-1.5'
-                     style={{
-                        height: searchable ? 'calc(100% - 47px)' : '100%',
-                     }}
-                  >
-                     <div className='h-full overflow-auto px-1.5'>
+                  <div className='pt-2' style={{ height: optionsListHeight }}>
+                     <div className='h-full overflow-auto px-2'>
                         {isLoading ? (
                            <Loading />
                         ) : hasData ? (
                            <InfiniteScroller
-                              className='relative w-full overflow-hidden rounded-[7px] outline-none'
+                              className='relative w-full overflow-hidden rounded-[10px] outline-none'
                               hasMore={HasMore}
                               initialLoad={false}
                               loadMore={loadMore}

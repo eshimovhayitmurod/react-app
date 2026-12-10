@@ -23,7 +23,7 @@ const DefaultOption = ({
    return (
       <div
          {...innerRef}
-         className='flex min-h-11 h-auto w-full max-w-full items-center justify-between rounded-[7px] border-none py-1 pr-2 pl-3 text-(--option-color) outline-none cursor-pointer aria-disabled:cursor-not-allowed aria-disabled:text-(--option-disabled-color)'
+         className='flex min-h-11 h-auto w-full max-w-full items-center justify-between rounded-[10px] m-0 border-none py-1 pr-2 pl-3 text-(--option-color) outline-none cursor-pointer aria-disabled:cursor-not-allowed aria-disabled:text-(--option-disabled-color)'
          style={{ background }}
       >
          <div

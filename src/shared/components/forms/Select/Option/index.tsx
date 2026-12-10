@@ -68,11 +68,11 @@ const Option = memo(
          'aria-disabled': memoizedDisabled,
          'aria-selected': isSelected,
          'data-cy': dataCY ? `${dataCY}-${String(option?.value)}` : undefined,
+         role: 'option',
+         tabIndex: -1,
          ref: (node: HTMLElement | null) => {
             listRef.current[index] = node;
          },
-         role: 'option',
-         tabIndex: -1,
       };
       const OptionComponent = useMemo(() => {
          const OptionComponent: ComponentType<SelectOptionComponentProps> =
