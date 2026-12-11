@@ -162,9 +162,6 @@ const Select = memo(
          type,
       });
       useEffect(() => {
-         listRef.current.null = inputRef.current;
-      }, []);
-      useEffect(() => {
          listRef.current = listRef.current.slice(0, optionsCount);
       }, [optionsCount]);
       return (
