@@ -76,7 +76,6 @@ const Select = memo(
       const [hasMore, setHasMore] = useState(false);
       const [loading, setLoading] = useState(false);
       const search = filter?.search;
-      const page = filter?.page;
       const memoizedOptions = useMemo(() => {
          const newOptions = Array.isArray(options) ? options : [];
          const filteredOptions = newOptions.filter(option => {
@@ -163,14 +162,11 @@ const Select = memo(
          type,
       });
       useEffect(() => {
-         if (page === 1) {
-            listRef.current = [];
-            listRef.current.null = inputRef.current;
-            for (let i = 0; i < optionsCount; i++) {
-               listRef.current[i] = null;
-            }
-         }
-      }, [optionsCount, listRef, inputRef, page]);
+         listRef.current.null = inputRef.current;
+      }, []);
+      useEffect(() => {
+         listRef.current = listRef.current.slice(0, optionsCount);
+      }, [optionsCount]);
       return (
          <Fragment>
             <Container

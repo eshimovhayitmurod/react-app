@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import { memo, useMemo } from 'react';
+import { memo, useCallback, useMemo } from 'react';
 import type {
    SelectOption,
    SelectOptionComponentProps,
@@ -52,6 +52,12 @@ const Option = memo(
             : singleValue?.value === option?.value;
          return isSelected;
       }, [multiple, value, option]);
+      const refCallback = useCallback(
+         (node: HTMLElement | null) => {
+            listRef.current[index] = node;
+         },
+         [listRef, index],
+      );
       const innerRef = {
          ...getItemProps({
             onClick: () => {
@@ -68,11 +74,9 @@ const Option = memo(
          'aria-disabled': memoizedDisabled,
          'aria-selected': isSelected,
          'data-cy': dataCY ? `${dataCY}-${String(option?.value)}` : undefined,
+         ref: refCallback,
          role: 'option',
          tabIndex: -1,
-         ref: (node: HTMLElement | null) => {
-            listRef.current[index] = node;
-         },
       };
       const OptionComponent = useMemo(() => {
          const OptionComponent: ComponentType<SelectOptionComponentProps> =
