@@ -332,7 +332,7 @@ const FormsDemo = () => {
                </DemoCard>
                <DemoCard
                   title='Maxsus elementlar'
-                  description='Tasdiqlash kodi, kalit va fayl yuklash elementlarini sinang.'
+                  description='Tasdiqlash kodi, kalit elementlarini sinang.'
                >
                   <div className='grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3'>
                      <div className={fieldClass}>
@@ -365,7 +365,7 @@ const FormsDemo = () => {
                </DemoCard>
                <DemoCard
                   title='File Uploader'
-                  description='Tasdiqlash kodi, kalit va fayl yuklash elementlarini sinang.'
+                  description='Fayl yuklash elementini sinang.'
                >
                   <div className='grid grid-cols-1 gap-5'>
                      <div className={fieldClass}>
