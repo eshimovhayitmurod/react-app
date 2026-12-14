@@ -147,7 +147,7 @@ const Toolbar = ({
       },
    ];
    return (
-      <div className='flex flex-wra[ gap-1.25 p-1.25 border-solid border-(--editor-border-color) rounded-t-[10px] border-l border-r border-t'>
+      <div className='flex flex-wrap gap-1.25 p-1.25 border-solid border-(--editor-border-color) rounded-t-[10px] border-l border-r border-t'>
          {toolGroups.map((group, index) => (
             <div
                className="flex gap-0.5 relative not-last:before:content-[''] not-last:before:absolute not-last:before:-right-0.75 not-last:before:top-0.5 not-last:before:h-[calc(100%-4px)] not-last:before:w-px not-last:before:bg-(--editor-border-color)"

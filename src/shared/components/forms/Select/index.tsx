@@ -52,6 +52,7 @@ const Select = memo(
       disabled = false,
       error = '',
       getResponse,
+      loading: externalLoading = false,
       multiple = false,
       noOptionsMessage,
       onBlur,
@@ -182,6 +183,7 @@ const Select = memo(
                refs={refs}
                setOpen={setOpen}
                size={size}
+               loading={externalLoading}
                value={value}
             />
             <Menu

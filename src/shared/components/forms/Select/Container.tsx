@@ -15,6 +15,7 @@ type ContainerProps = {
    disabled?: boolean;
    error?: string;
    getReferenceProps: ReturnType<typeof useDropdown>['getReferenceProps'];
+   loading?: boolean;
    multiple?: boolean;
    onBlur?: FocusEventHandler<HTMLDivElement>;
    onChange?: (value: SelectValue) => void;
@@ -33,6 +34,7 @@ const Container = ({
    disabled = false,
    error = '',
    getReferenceProps,
+   loading = false,
    multiple = false,
    onBlur,
    onChange,
@@ -107,6 +109,7 @@ const Container = ({
             <DropdownContainer
                clearable={clearable}
                disabled={disabled}
+               loading={loading}
                multiple={multiple}
                onChange={onChange}
                setOpen={setOpen}

@@ -1,9 +1,11 @@
 import type { MouseEvent } from 'react';
 import { useCallback, useMemo } from 'react';
+import Spinner from '../components/Spinner';
 import type { SelectValue } from './types';
 type DropdownContainerProps = {
    clearable?: boolean;
    disabled?: boolean;
+   loading?: boolean;
    multiple?: boolean;
    onChange?: (value: SelectValue) => void;
    setOpen: (open: boolean) => void;
@@ -12,6 +14,7 @@ type DropdownContainerProps = {
 const DropdownContainer = ({
    clearable = true,
    disabled = false,
+   loading = false,
    multiple = false,
    onChange,
    setOpen,
@@ -26,9 +29,10 @@ const DropdownContainer = ({
       return hasValue;
    }, [value, multiple]);
    const memoizedClearable = useMemo(() => {
-      const memoizedClearable = !!clearable && hasValue && !disabled;
+      const memoizedClearable =
+         !!clearable && hasValue && !disabled && !loading;
       return memoizedClearable;
-   }, [clearable, hasValue, disabled]);
+   }, [clearable, hasValue, disabled, loading]);
    const clearValue = useCallback(
       (e: MouseEvent<HTMLDivElement>) => {
          e.stopPropagation();
@@ -41,6 +45,11 @@ const DropdownContainer = ({
    );
    return (
       <div className='items-center text-(--select-icon-color) flex justify-center'>
+         {loading && (
+            <div aria-label='Yuklanmoqda' className='mr-1' role='status'>
+               <Spinner />
+            </div>
+         )}
          {memoizedClearable && (
             <div
                className='clear-button items-center rounded-xl flex h-6 justify-center w-6 hover:bg-(--select-icon-hover-bg-color)'

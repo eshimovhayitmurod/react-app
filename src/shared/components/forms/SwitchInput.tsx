@@ -1,16 +1,16 @@
-import { memo, useId } from 'react';
 import type { ChangeEvent } from 'react';
+import { memo, useId } from 'react';
 type SwitchInputProps = {
    'data-cy'?: string;
+   disabled?: boolean;
    id?: string;
-   isDisabled?: boolean;
    name?: string;
+   size?: 'large' | 'medium' | 'small';
+   value?: boolean;
    onChange?: (
       value: boolean,
       options: { event: ChangeEvent<HTMLInputElement> },
    ) => void;
-   size?: 'large' | 'medium' | 'small';
-   value?: boolean;
 };
 const sizeClasses = {
    large: {
@@ -32,8 +32,8 @@ const sizeClasses = {
 const SwitchInput = memo(
    ({
       'data-cy': dataCY,
+      disabled = false,
       id: innerId,
-      isDisabled = false,
       name,
       onChange,
       size = 'medium',
@@ -50,12 +50,10 @@ const SwitchInput = memo(
                checked={value}
                className='peer hidden'
                data-cy={dataCY}
-               disabled={isDisabled}
+               disabled={disabled}
                id={innerId || id}
                name={name}
-               onChange={event =>
-                  onChange?.(event.target.checked, { event })
-               }
+               onChange={event => onChange?.(event.target.checked, { event })}
                type='checkbox'
             />
             <label

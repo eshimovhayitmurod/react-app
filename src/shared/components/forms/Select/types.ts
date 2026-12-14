@@ -44,6 +44,7 @@ export type SelectProps = {
    clearable?: boolean;
    disabled?: boolean;
    error?: string;
+   loading?: boolean;
    multiple?: boolean;
    noOptionsMessage?: string;
    onBlur?: () => void;
