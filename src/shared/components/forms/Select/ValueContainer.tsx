@@ -50,7 +50,7 @@ const MultipleValue = memo(
       );
       const sizeClass =
          size === 'lg'
-            ? 'min-h-[42px] rounded-[10px] text-[17px]'
+            ? 'min-h-[42px] py-1 pr-1.75 pl-2.5 rounded-[10px] text-[17px]'
             : size === 'sm'
               ? 'min-h-[22px] py-0.5 pr-[7px] pl-2.5'
               : 'min-h-8.5 py-1 pr-1.75 pl-2.5';

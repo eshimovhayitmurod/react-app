@@ -29,6 +29,11 @@ const options: SelectOption[] = [
    { label: 'Buxoro viloyati', value: 'bukhara' },
    { label: 'Farg‘ona viloyati', value: 'fergana' },
 ];
+const inputSizes = [
+   { label: 'Kichik', value: 'sm' },
+   { label: 'O‘rta', value: 'md' },
+   { label: 'Katta', value: 'lg' },
+] as const;
 const DemoCard = ({
    children,
    description,
@@ -53,6 +58,8 @@ const FormsDemo = () => {
    const [loading, setLoading] = useState(false);
    const [clearable, setClearable] = useState(false);
    const [disabled, setDisabled] = useState(false);
+   const [inputSize, setInputSize] =
+      useState<(typeof inputSizes)[number]['value']>('md');
    const [color, setColor] = useState('#3a79f3');
    const [date, setDate] = useState('');
    const [enabled, setEnabled] = useState(true);
@@ -87,6 +94,12 @@ const FormsDemo = () => {
       }
       return value?.label || '';
    };
+   const inputProps = {
+      clearable,
+      disabled,
+      loading,
+      size: inputSize,
+   };
    return (
       <div className='overflow-auto h-full p-5'>
          <PageTitle title='Form komponentlari' />
@@ -112,9 +125,11 @@ const FormsDemo = () => {
                title='Umumiy holatlarni boshqarish'
                description='Loading, clearable va disabled holatlarini yoqib/o‘chiring.'
             >
-               <div className='flex flex-wrap gap-8'>
+               <div className='flex flex-wrap items-center gap-8'>
                   <div className='flex items-center gap-3'>
-                     <Label htmlFor='demo-loading'>Loading</Label>
+                     <Label htmlFor='demo-loading' size={inputSize}>
+                        Loading
+                     </Label>
                      <SwitchInput
                         id='demo-loading'
                         onChange={setLoading}
@@ -122,7 +137,9 @@ const FormsDemo = () => {
                      />
                   </div>
                   <div className='flex items-center gap-3'>
-                     <Label htmlFor='demo-clearable'>Clearable</Label>
+                     <Label htmlFor='demo-clearable' size={inputSize}>
+                        Clearable
+                     </Label>
                      <SwitchInput
                         id='demo-clearable'
                         onChange={setClearable}
@@ -130,12 +147,38 @@ const FormsDemo = () => {
                      />
                   </div>
                   <div className='flex items-center gap-3'>
-                     <Label htmlFor='demo-disabled'>Disabled</Label>
+                     <Label htmlFor='demo-disabled' size={inputSize}>
+                        Disabled
+                     </Label>
                      <SwitchInput
                         id='demo-disabled'
                         onChange={setDisabled}
                         value={disabled}
                      />
+                  </div>
+                  <div className='flex flex-wrap items-center gap-3'>
+                     <span className='text-sm font-medium'>Input size</span>
+                     <div
+                        aria-label='Input o‘lchamini tanlang'
+                        className='flex rounded-xl border border-[#E2E7EE] p-1 dark:border-[#232D3B]'
+                        role='group'
+                     >
+                        {inputSizes.map(option => (
+                           <button
+                              aria-pressed={inputSize === option.value}
+                              className={`rounded-lg px-3 py-1.5 text-sm outline-none! ${
+                                 inputSize === option.value
+                                    ? 'bg-[#3a79f3] text-white'
+                                    : 'text-[#7b8797] hover:bg-[#F3F5F8] dark:hover:bg-[#0A0E14]'
+                              }`}
+                              key={option.value}
+                              onClick={() => setInputSize(option.value)}
+                              type='button'
+                           >
+                              {option.label}
+                           </button>
+                        ))}
+                     </div>
                   </div>
                </div>
             </DemoCard>
@@ -147,38 +190,36 @@ const FormsDemo = () => {
                >
                   <div className='grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3'>
                      <div className={fieldClass}>
-                        <Label htmlFor='demo-text'>TextInput</Label>
+                        <Label htmlFor='demo-text' size={inputSize}>
+                           TextInput
+                        </Label>
                         <TextInput
-                           clearable={clearable}
-                           disabled={disabled}
+                           {...inputProps}
                            id='demo-text'
-                           loading={loading}
                            onChange={setText}
                            placeholder='Matn kiriting'
                            value={text}
                         />
                      </div>
                      <div className={fieldClass}>
-                        <Label htmlFor='demo-password'>PasswordInput</Label>
+                        <Label htmlFor='demo-password' size={inputSize}>
+                           PasswordInput
+                        </Label>
                         <PasswordInput
-                           clearable={clearable}
-                           disabled={disabled}
+                           {...inputProps}
                            id='demo-password'
-                           loading={loading}
                            onChange={setPassword}
                            placeholder='Parol kiriting'
                            value={password}
                         />
                      </div>
                      <div className={fieldClass}>
-                        <Label htmlFor='demo-number'>
+                        <Label htmlFor='demo-number' size={inputSize}>
                            NumberInput (0–1 000 000)
                         </Label>
                         <NumberInput
-                           clearable={clearable}
-                           disabled={disabled}
+                           {...inputProps}
                            id='demo-number'
-                           loading={loading}
                            max={1000000}
                            min={0}
                            onChange={setNumber}
@@ -186,12 +227,12 @@ const FormsDemo = () => {
                         />
                      </div>
                      <div className={fieldClass}>
-                        <Label htmlFor='demo-mask'>MaskInput (PINFL)</Label>
+                        <Label htmlFor='demo-mask' size={inputSize}>
+                           MaskInput (PINFL)
+                        </Label>
                         <MaskInput
-                           clearable={clearable}
-                           disabled={disabled}
+                           {...inputProps}
                            id='demo-mask'
-                           loading={loading}
                            onChange={setMaskedId}
                            placeholder='14 ta raqam'
                            type='pinfl'
@@ -199,21 +240,23 @@ const FormsDemo = () => {
                         />
                      </div>
                      <div className={fieldClass}>
-                        <Label htmlFor='demo-phone'>PhoneInput</Label>
+                        <Label htmlFor='demo-phone' size={inputSize}>
+                           PhoneInput
+                        </Label>
                         <PhoneInput
-                           clearable={clearable}
-                           disabled={disabled}
+                           {...inputProps}
                            id='demo-phone'
-                           loading={loading}
                            onChange={setPhone}
                            placeholder='+998 ('
                            value={phone}
                         />
                      </div>
                      <div className='grid min-w-0 col-span-1 sm:col-span-2 lg:col-span-3 gap-1'>
-                        <Label htmlFor='demo-notes'>Textarea</Label>
+                        <Label htmlFor='demo-notes' size={inputSize}>
+                           Textarea
+                        </Label>
                         <Textarea
-                           disabled={disabled}
+                           {...inputProps}
                            id='demo-notes'
                            maxLength={300}
                            onChange={setNotes}
@@ -230,11 +273,9 @@ const FormsDemo = () => {
                >
                   <div className='grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3'>
                      <div className='grid min-w-0 col-span-1 sm:col-span-2 lg:col-span-3 gap-1'>
-                        <Label>Select (multiple)</Label>
+                        <Label size={inputSize}>Select (multiple)</Label>
                         <Select
-                           clearable={clearable}
-                           disabled={disabled}
-                           loading={loading}
+                           {...inputProps}
                            multiple
                            onChange={setSelectedMany}
                            options={options}
@@ -243,11 +284,9 @@ const FormsDemo = () => {
                         />
                      </div>
                      <div className={fieldClass}>
-                        <Label>Select</Label>
+                        <Label size={inputSize}>Select</Label>
                         <Select
-                           clearable={clearable}
-                           disabled={disabled}
-                           loading={loading}
+                           {...inputProps}
                            onChange={setSelected}
                            options={options}
                            placeholder='Hududni tanlang'
@@ -255,52 +294,51 @@ const FormsDemo = () => {
                         />
                      </div>
                      <div className={fieldClass}>
-                        <Label htmlFor='demo-date'>DateInput</Label>
+                        <Label htmlFor='demo-date' size={inputSize}>
+                           DateInput
+                        </Label>
                         <DateInput
-                           clearable={clearable}
-                           disabled={disabled}
+                           {...inputProps}
                            id='demo-date'
-                           loading={loading}
                            onChange={setDate}
                            placeholder='Sanani tanlang'
                            value={date}
                         />
                      </div>
                      <div className={fieldClass}>
-                        <Label htmlFor='demo-time'>TimeInput</Label>
+                        <Label htmlFor='demo-time' size={inputSize}>
+                           TimeInput
+                        </Label>
                         <TimeInput
-                           clearable={clearable}
-                           disabled={disabled}
+                           {...inputProps}
                            id='demo-time'
-                           loading={loading}
                            onChange={setTime}
                            seconds={false}
                            value={time}
                         />
                      </div>
                      <div className={fieldClass}>
-                        <Label htmlFor='demo-color'>ColorInput</Label>
+                        <Label htmlFor='demo-color' size={inputSize}>
+                           ColorInput
+                        </Label>
                         <ColorInput
-                           clearable={clearable}
-                           disabled={disabled}
+                           {...inputProps}
                            id='demo-color'
-                           loading={loading}
                            onChange={setColor}
                            value={color}
                         />
                      </div>
                   </div>
                </DemoCard>
-
                <DemoCard
                   title='Maxsus elementlar'
                   description='Tasdiqlash kodi, kalit va fayl yuklash elementlarini sinang.'
                >
                   <div className='grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3'>
                      <div className={fieldClass}>
-                        <Label>OTPInput (5 raqam)</Label>
+                        <Label size={inputSize}>OTPInput (5 raqam)</Label>
                         <OTPInput
-                           disabled={disabled}
+                           {...inputProps}
                            length={5}
                            onChange={setOtp}
                            placeholder='•'
@@ -308,11 +346,13 @@ const FormsDemo = () => {
                         />
                      </div>
                      <div className={fieldClass}>
-                        <Label htmlFor='demo-switch'>SwitchInput</Label>
+                        <Label htmlFor='demo-switch' size={inputSize}>
+                           SwitchInput
+                        </Label>
                         <div className='flex min-h-11 items-center gap-3'>
                            <SwitchInput
+                              {...inputProps}
                               id='demo-switch'
-                              disabled={disabled}
                               onChange={setEnabled}
                               value={enabled}
                            />
@@ -329,11 +369,8 @@ const FormsDemo = () => {
                >
                   <div className='grid grid-cols-1 gap-5'>
                      <div className={fieldClass}>
-                        <div className='flex items-center justify-between gap-2'>
-                           <Label>FileUploader (3 tagacha)</Label>
-                        </div>
                         <FileUploader
-                           disabled={disabled}
+                           {...inputProps}
                            maxFiles={3}
                            onChange={setFiles}
                            value={files}
@@ -347,7 +384,7 @@ const FormsDemo = () => {
                   description='Editor panelidagi tugmalar yordamida matn ko‘rinishini o‘zgartiring.'
                >
                   <Editor
-                     disabled={disabled}
+                     {...inputProps}
                      onChange={setArticle}
                      placeholder='Matn kiriting'
                      value={article}
@@ -383,6 +420,7 @@ const FormsDemo = () => {
                            disabled,
                            enabled,
                            files: files.map(file => file.name),
+                           inputSize,
                            maskedId,
                            loading,
                            notes,

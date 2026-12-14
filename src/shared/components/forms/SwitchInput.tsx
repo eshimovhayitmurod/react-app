@@ -5,7 +5,7 @@ type SwitchInputProps = {
    disabled?: boolean;
    id?: string;
    name?: string;
-   size?: 'large' | 'medium' | 'small';
+   size?: 'lg' | 'md' | 'sm';
    value?: boolean;
    onChange?: (
       value: boolean,
@@ -13,17 +13,17 @@ type SwitchInputProps = {
    ) => void;
 };
 const sizeClasses = {
-   large: {
+   lg: {
       wrapper: 'h-8 w-14 min-w-14 rounded-[18px]',
       label: 'rounded-[18px]',
       thumb: 'size-6 rounded-xl',
    },
-   medium: {
+   md: {
       wrapper: 'h-7 w-12 min-w-12 rounded-[14px]',
       label: 'rounded-[14px]',
       thumb: 'size-5 rounded-[10px]',
    },
-   small: {
+   sm: {
       wrapper: 'h-6 w-10 min-w-10 rounded-xl',
       label: 'rounded-xl',
       thumb: 'size-4 rounded-lg',
@@ -36,7 +36,7 @@ const SwitchInput = memo(
       id: innerId,
       name,
       onChange,
-      size = 'medium',
+      size = 'md',
       value = false,
    }: SwitchInputProps) => {
       const id = useId();
