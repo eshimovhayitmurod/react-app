@@ -210,7 +210,7 @@ const Menu = ({
                         }
                      },
                   })}
-                  className='bg-(--dropdown-menu-bg-color)! border-box rounded-[14px] border border-(--select-border-color) outline-none! overflow-hidden pb-2 shadow-(--dropdown-menu-shadow) [@media(max-width:576px)]:min-w-[calc(100%-24px)]! [@media(max-width:576px)]:fixed! [@media(max-width:576px)]:left-2! [@media(max-width:576px)]:right-2! [@media(max-width:576px)]:top-12! [@media(max-width:576px)]:bottom-auto! [@media(max-width:576px)]:z-50 [@media(max-width:576px)]:w-auto! [@media(max-width:576px)]:max-w-none [@media(min-width:577px)]:transform-none! [@media(min-width:577px)]:opacity-100! [@media(min-width:577px)]:transition-none!'
+                  className='bg-(--dropdown-menu-bg-color)! border-box rounded-[14px] border border-(--select-border-color) outline-none! overflow-hidden pb-2 shadow-(--dropdown-menu-shadow) [@media(max-width:576px)]:min-w-[calc(100%-24px)]! [@media(max-width:576px)]:fixed! [@media(max-width:576px)]:left-2! [@media(max-width:576px)]:right-2! [@media(max-width:576px)]:bottom-2! [@media(max-width:576px)]:top-auto! [@media(max-width:576px)]:z-50 [@media(max-width:576px)]:w-auto! [@media(max-width:576px)]:max-w-none [@media(min-width:577px)]:transform-none! [@media(min-width:577px)]:opacity-100! [@media(min-width:577px)]:transition-none!'
                   ref={node => refs?.setFloating(node)}
                   tabIndex={-1}
                   style={{

@@ -220,8 +220,8 @@ const FormsDemo = () => {
                         <NumberInput
                            {...inputProps}
                            id='demo-number'
-                           max={1000000}
-                           min={0}
+                           max={'1000000'}
+                           min={'0'}
                            onChange={setNumber}
                            value={number}
                         />
