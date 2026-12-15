@@ -1,6 +1,6 @@
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { errorClass } from '../classNames';
+import { errorClass } from '../lib/classNames';
 import { ErrorMessageProps } from '../types';
 const ErrorMessage = memo(
    ({ error = '', size = 'md', id }: ErrorMessageProps) => {

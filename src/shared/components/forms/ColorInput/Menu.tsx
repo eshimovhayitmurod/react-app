@@ -5,8 +5,8 @@ import {
    useTransitionStyles,
 } from '@floating-ui/react';
 import { HexAlphaColorPicker } from 'react-colorful';
-import { dropdownMenuClass } from '../classNames';
 import useMediaQuery from '../hooks/useMediaQuery';
+import { dropdownMenuClass } from '../lib/classNames';
 import { InputChangeHandler } from '../types';
 import type useDropdown from './useDropdown';
 interface MenuProps extends Pick<

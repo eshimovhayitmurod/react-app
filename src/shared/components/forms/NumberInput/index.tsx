@@ -1,16 +1,19 @@
 import type { ChangeEvent, FC, FocusEvent } from 'react';
 import { memo, useCallback, useId, useMemo, useRef } from 'react';
+import ClearButton from '../components/ClearButton';
+import ErrorMessage from '../components/ErrorMessage';
+import Spinner from '../components/Spinner';
 import {
    containerClass,
    inputClass,
    inputContainerClass,
    inputSuffixClass,
-} from '../classNames';
-import ClearButton from '../components/ClearButton';
-import ErrorMessage from '../components/ErrorMessage';
-import Spinner from '../components/Spinner';
+} from '../lib/classNames';
+import {
+   normalizeNumberInputString,
+   parseNumberInputValue,
+} from '../lib/helpers';
 import { NumberInputProps } from '../types';
-import { normalizeNumberString, parseValue } from './helpers';
 const NumberInput: FC<NumberInputProps> = memo(
    ({
       'aria-label': ariaLabel,
@@ -58,7 +61,7 @@ const NumberInput: FC<NumberInputProps> = memo(
       const onChangeInput = useCallback(
          (event: ChangeEvent<HTMLInputElement>) => {
             const value = String(
-               parseValue(event.target.value, { scale, min, max }),
+               parseNumberInputValue(event.target.value, { scale, min, max }),
             );
             onChange?.(value, { event });
          },
@@ -67,7 +70,7 @@ const NumberInput: FC<NumberInputProps> = memo(
       const onBlurInput = useCallback(
          (event: FocusEvent<HTMLInputElement>) => {
             const value = event.target.value;
-            const newValue = normalizeNumberString(value);
+            const newValue = normalizeNumberInputString(value);
             if (value !== newValue && normalizeOnBlur) {
                onChange?.(newValue, { event });
             }

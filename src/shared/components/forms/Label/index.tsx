@@ -1,15 +1,14 @@
+import clsx from 'clsx';
 import { FC, memo } from 'react';
+import { labelSizeClasses } from '../lib/config';
 import { LabelProps } from '../types';
-const sizeClasses = {
-   lg: 'text-[16px] pb-[4px]',
-   md: 'text-[14px] pb-[3px]',
-   sm: 'text-[12px] pb-[2px]',
-};
 const Label: FC<LabelProps> = memo(
    ({ children, isRequired = false, htmlFor, size = 'md' }) => (
       <label
-         className={`inline-flex items-center font-medium text-(--input-label-color) ${sizeClasses[size]}`}
          htmlFor={htmlFor}
+         className={clsx(
+            `inline-flex items-center font-medium text-(--input-label-color) ${labelSizeClasses[size]}`,
+         )}
       >
          {children}
          {isRequired && (

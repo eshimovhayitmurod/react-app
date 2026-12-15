@@ -1,16 +1,16 @@
 import { FC, memo, useId, useMemo, useRef, useState } from 'react';
+import ClearButton from '../components/ClearButton';
+import ErrorMessage from '../components/ErrorMessage';
+import Spinner from '../components/Spinner';
+import Close from '../Icons/Close';
+import Open from '../Icons/Open';
 import {
    containerClass,
    dropdownContainerClass,
    dropdownInputClass,
    dropdownTriggerClass,
    dropdownTriggerIconClass,
-} from '../classNames';
-import ClearButton from '../components/ClearButton';
-import ErrorMessage from '../components/ErrorMessage';
-import Spinner from '../components/Spinner';
-import Close from '../Icons/Close';
-import Open from '../Icons/Open';
+} from '../lib/classNames';
 import { CommonInputProps } from '../types';
 const PasswordInput: FC<CommonInputProps> = memo(
    ({

@@ -5,7 +5,7 @@ import type {
    Ref,
    SyntheticEvent,
 } from 'react';
-import { MaskType } from './MaskInput/config';
+import { MaskType } from './lib/config';
 export type FormAutoComplete = AutoFill;
 export type FormControlSize = 'lg' | 'md' | 'sm';
 export interface ErrorMessageProps {

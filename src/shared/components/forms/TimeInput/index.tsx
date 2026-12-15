@@ -1,6 +1,6 @@
 import { FC, Fragment, memo, useEffect, useRef } from 'react';
+import { timeOptions } from '../lib/timeOptions';
 import { TimeInputProps } from '../types';
-import { options } from './constants';
 import Control from './Control';
 import Menu from './Menu';
 import useDropdown from './useDropdown';
@@ -28,7 +28,7 @@ const TimeInput: FC<TimeInputProps> = memo(
       const ref = useRef(null);
       const currentRef = innerRef ? innerRef : ref;
       const listRef = useRef<(HTMLElement | null)[]>([]);
-      const optionsCount = options?.length;
+      const optionsCount = timeOptions?.length;
       const {
          activeIndex,
          context,
@@ -80,7 +80,7 @@ const TimeInput: FC<TimeInputProps> = memo(
                listRef={listRef}
                onChange={onChange}
                open={open}
-               options={options}
+               options={timeOptions}
                refs={refs}
                setActiveIndex={setActiveIndex}
                setOpen={setOpen}

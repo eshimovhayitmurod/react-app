@@ -1,6 +1,6 @@
 import type { MouseEvent, Ref } from 'react';
 import { memo, useCallback } from 'react';
-import { clearButtonClass } from '../classNames';
+import { clearButtonClass } from '../lib/classNames';
 import type { FormChangeHandler } from '../types';
 interface ClearButtonProps {
    onChange?: FormChangeHandler<string>;

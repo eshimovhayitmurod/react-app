@@ -1,16 +1,16 @@
 import { FC, memo, useId, useMemo, useRef } from 'react';
 import { IMask, IMaskInput } from 'react-imask';
+import ClearButton from '../components/ClearButton';
+import ErrorMessage from '../components/ErrorMessage';
+import Spinner from '../components/Spinner';
 import {
    containerClass,
    inputClass,
    inputContainerClass,
    inputSuffixClass,
-} from '../classNames';
-import ClearButton from '../components/ClearButton';
-import ErrorMessage from '../components/ErrorMessage';
-import Spinner from '../components/Spinner';
+} from '../lib/classNames';
+import { types, typesList } from '../lib/config';
 import { MaskInputProps } from '../types';
-import { types, typesList } from './config';
 const MaskInput: FC<MaskInputProps> = memo(
    ({
       'aria-label': ariaLabel,

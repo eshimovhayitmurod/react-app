@@ -1,9 +1,9 @@
 import clsx from 'clsx';
 import { ChangeEvent, FC, memo, useId } from 'react';
-import { containerClass } from '../classNames';
 import ErrorMessage from '../components/ErrorMessage';
+import { containerClass } from '../lib/classNames';
+import { checkboxInputSizeClasses } from '../lib/config';
 import { CheckboxInputProps } from '../types';
-import { SIZE_STYLES } from './config';
 const CheckboxInput: FC<CheckboxInputProps> = memo(
    ({
       'aria-label': ariaLabel,
@@ -21,7 +21,7 @@ const CheckboxInput: FC<CheckboxInputProps> = memo(
       const id = useId();
       const errorId = useId();
       const currentId = innerId ? innerId : id;
-      const currentSize = SIZE_STYLES[size];
+      const currentSize = checkboxInputSizeClasses[size];
       const classNameOptions = {
          disabled: !!disabled,
          error: !!error,

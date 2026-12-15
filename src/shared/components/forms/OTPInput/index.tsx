@@ -1,8 +1,8 @@
 import type { FC, InputHTMLAttributes } from 'react';
 import { memo } from 'react';
 import ReactOtpInput from 'react-otp-input';
-import { otpInputClass } from '../classNames';
 import ErrorMessage from '../components/ErrorMessage';
+import { otpInputClass } from '../lib/classNames';
 import { OTPInputProps } from '../types';
 const OTPInput: FC<OTPInputProps> = memo(
    ({

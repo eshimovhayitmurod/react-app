@@ -48,7 +48,7 @@ const baseOptions = [
    '23:00:00',
    '23:30:00',
 ];
-export const options = baseOptions.map(option => ({
+export const timeOptions = baseOptions.map(option => ({
    label: option.slice(0, 5),
    value: option,
 }));

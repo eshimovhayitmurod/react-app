@@ -1,8 +1,8 @@
 import { ChangeEvent, FC, memo, useId } from 'react';
-import { containerClass } from '../classNames';
 import ErrorMessage from '../components/ErrorMessage';
+import { containerClass } from '../lib/classNames';
+import { switchInputSizeClasses } from '../lib/config';
 import { SwitchInputProps } from '../types';
-import { sizeClasses } from './config';
 const SwitchInput: FC<SwitchInputProps> = memo(
    ({
       'aria-label': ariaLabel,
@@ -19,7 +19,7 @@ const SwitchInput: FC<SwitchInputProps> = memo(
       const id = useId();
       const errorId = useId();
       const currentId = innerId ? innerId : id;
-      const classes = sizeClasses[size];
+      const classes = switchInputSizeClasses[size];
       const classNameOptions = {
          disabled: !!disabled,
          error: !!error,
