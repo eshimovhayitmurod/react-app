@@ -3,13 +3,13 @@ import { IMask, IMaskInput } from 'react-imask';
 import ClearButton from '../components/ClearButton';
 import ErrorMessage from '../components/ErrorMessage';
 import Spinner from '../components/Spinner';
+import { containerClass } from '../lib/classNames';
 import {
-   containerClass,
    inputClass,
    inputContainerClass,
    inputSuffixClass,
-} from '../lib/classNames';
-import { types, typesList } from '../lib/config';
+} from '../lib/classNames/input';
+import { maskTypes, maskTypesList } from '../lib/config';
 import { MaskInputProps } from '../types';
 const MaskInput: FC<MaskInputProps> = memo(
    ({
@@ -52,18 +52,19 @@ const MaskInput: FC<MaskInputProps> = memo(
          [type, value],
       );
       const newType = useMemo(
-         () => (typesList.includes(type) ? type : 'tin'),
+         () => (maskTypesList.includes(type) ? type : 'tin'),
          [type],
       );
       const transform = useMemo(() => {
-         const transform = types.find(
+         const transform = maskTypes.find(
             type => type?.value === newType,
          )?.transform;
          return transform;
       }, [newType]);
       const mask = useMemo(() => {
          const maskConfig =
-            types.find(type => type?.value === newType)?.mask ?? types[1].mask;
+            maskTypes.find(type => type?.value === newType)?.mask ??
+            maskTypes[1].mask;
          const masks = Array.isArray(maskConfig)
             ? [...maskConfig]
             : [{ mask: maskConfig }];

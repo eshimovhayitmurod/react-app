@@ -1,10 +1,10 @@
 import { FC, memo, useId, useRef } from 'react';
 import ErrorMessage from '../components/ErrorMessage';
+import { containerClass } from '../lib/classNames';
 import {
-   containerClass,
    textareaClass,
    textareaContainerClass,
-} from '../lib/classNames';
+} from '../lib/classNames/textarea';
 import { TextareaProps } from '../types';
 const Textarea: FC<TextareaProps> = memo(
    ({

@@ -3,7 +3,7 @@ type MaskConfig = {
    transform: (value: string) => string;
    value: string;
 };
-export const types = [
+export const maskTypes = [
    {
       mask: '00000000000000000000',
       transform: value => value,
@@ -45,8 +45,7 @@ export const types = [
       value: 'transport-number',
    },
 ] as const satisfies readonly MaskConfig[];
-export const typesList = types.map(type => type?.value);
-export type MaskType = (typeof typesList)[number];
+export const maskTypesList = maskTypes.map(type => type?.value);
 export const switchInputSizeClasses = {
    lg: {
       wrapper: 'h-8 w-14 min-w-14 rounded-[18px]',

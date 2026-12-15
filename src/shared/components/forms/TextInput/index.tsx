@@ -2,12 +2,12 @@ import { FC, memo, useId, useMemo, useRef } from 'react';
 import ClearButton from '../components/ClearButton';
 import ErrorMessage from '../components/ErrorMessage';
 import Spinner from '../components/Spinner';
+import { containerClass } from '../lib/classNames';
 import {
-   containerClass,
    inputClass,
    inputContainerClass,
    inputSuffixClass,
-} from '../lib/classNames';
+} from '../lib/classNames/input';
 import { TextInputProps } from '../types';
 const TextInput: FC<TextInputProps> = memo(
    ({

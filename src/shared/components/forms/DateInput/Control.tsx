@@ -6,13 +6,13 @@ import ClearButton from '../components/ClearButton';
 import ErrorMessage from '../components/ErrorMessage';
 import Spinner from '../components/Spinner';
 import Down from '../Icons/Down';
+import { containerClass } from '../lib/classNames';
 import {
-   containerClass,
    dropdownContainerClass,
    dropdownInputClass,
    dropdownTriggerClass,
    dropdownTriggerIconClass,
-} from '../lib/classNames';
+} from '../lib/classNames/dropdown';
 import { FormInputProps } from '../types';
 import type useDropdown from './useDropdown';
 interface ControlProps extends Omit<

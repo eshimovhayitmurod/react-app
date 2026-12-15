@@ -341,9 +341,7 @@ const FormsDemo = () => {
                         <Label size={inputSize}>OTPInput (5 raqam)</Label>
                         <OTPInput
                            {...inputProps}
-                           length={5}
                            onChange={setOtp}
-                           placeholder='•'
                            value={otp}
                         />
                      </div>

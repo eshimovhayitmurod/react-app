@@ -4,12 +4,12 @@ import { IMaskInput } from 'react-imask';
 import ClearButton from '../components/ClearButton';
 import ErrorMessage from '../components/ErrorMessage';
 import Spinner from '../components/Spinner';
+import { containerClass } from '../lib/classNames';
 import {
-   containerClass,
    inputClass,
    inputContainerClass,
    inputSuffixClass,
-} from '../lib/classNames';
+} from '../lib/classNames/input';
 import { CommonInputProps } from '../types';
 const PhoneInput: FC<CommonInputProps> = memo(
    ({

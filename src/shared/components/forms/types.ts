@@ -5,7 +5,7 @@ import type {
    Ref,
    SyntheticEvent,
 } from 'react';
-import { MaskType } from './lib/config';
+import { maskTypesList } from './lib/config';
 export type FormAutoComplete = AutoFill;
 export type FormControlSize = 'lg' | 'md' | 'sm';
 export interface ErrorMessageProps {
@@ -70,7 +70,7 @@ export interface DateInputProps extends FormInputProps<HTMLInputElement> {
    minDate?: string;
 }
 export interface MaskInputProps extends FormInputProps<HTMLInputElement> {
-   type?: MaskType;
+   type?: (typeof maskTypesList)[number];
 }
 export interface TextareaProps extends FormInputProps<HTMLTextAreaElement> {
    maxLength?: number;

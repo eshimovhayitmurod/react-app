@@ -6,7 +6,7 @@ import {
 } from '@floating-ui/react';
 import { useCallback } from 'react';
 import useMediaQuery from '../hooks/useMediaQuery';
-import { dropdownMenuClass } from '../lib/classNames';
+import { dropdownMenuClass } from '../lib/classNames/dropdown';
 import type { InputChangeHandler } from '../types';
 import Option from './Option';
 import type useDropdown from './useDropdown';

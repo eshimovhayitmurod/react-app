@@ -1,8 +1,9 @@
 import type { FC, InputHTMLAttributes } from 'react';
-import { memo } from 'react';
+import { memo, useMemo } from 'react';
 import ReactOtpInput from 'react-otp-input';
 import ErrorMessage from '../components/ErrorMessage';
-import { otpInputClass } from '../lib/classNames';
+import { containerClass } from '../lib/classNames';
+import { otpInputClass } from '../lib/classNames/otp';
 import { OTPInputProps } from '../types';
 const OTPInput: FC<OTPInputProps> = memo(
    ({
@@ -22,13 +23,19 @@ const OTPInput: FC<OTPInputProps> = memo(
       value = '',
    }) => {
       const classNameOptions = { size, error: !!error, disabled };
+      const currentPlaceholder = useMemo(() => {
+         const parsedPlaceholder = String(placeholder).slice(0, length);
+         const currentPlaceholder =
+            parsedPlaceholder?.length === length ? parsedPlaceholder : '';
+         return currentPlaceholder;
+      }, []);
       return (
-         <div id={id} ref={ref}>
+         <div id={id} ref={ref} className={containerClass(classNameOptions)}>
             <ReactOtpInput
                containerStyle='flex gap-2'
                numInputs={length}
                onChange={(value: string) => onChange?.(value)}
-               placeholder={placeholder}
+               placeholder={currentPlaceholder}
                shouldAutoFocus={autoFocus}
                value={value}
                renderInput={(

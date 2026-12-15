@@ -40,7 +40,7 @@ const CheckboxInput: FC<CheckboxInputProps> = memo(
                      50% { transform: scale(1.2); }
                   }
                   .animate-check-bounce {
-                     animation: check-bounce-15 0.6s ease;
+                     animation: check-bounce-15 0.4s ease;
                   }
                `}</style>
                <input
