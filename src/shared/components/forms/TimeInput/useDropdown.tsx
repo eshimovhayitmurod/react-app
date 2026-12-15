@@ -11,12 +11,12 @@ import {
    useListNavigation,
    useRole,
 } from '@floating-ui/react';
-import type { MutableRefObject } from 'react';
+import type { RefObject } from 'react';
 import { useState } from 'react';
-type TimeDropdownProps = {
+interface TimeDropdownProps {
    disabled?: boolean;
-   listRef: MutableRefObject<(HTMLElement | null)[]>;
-};
+   listRef: RefObject<(HTMLElement | null)[]>;
+}
 const useDropdown = ({ disabled = false, listRef }: TimeDropdownProps) => {
    const [open, setOpen] = useState(false);
    const [activeIndex, setActiveIndex] = useState<number | null>(0);

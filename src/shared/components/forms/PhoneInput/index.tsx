@@ -1,4 +1,4 @@
-import type { FocusEvent } from 'react';
+import type { FC, FocusEvent } from 'react';
 import { memo, useId, useMemo, useRef, useState } from 'react';
 import { IMaskInput } from 'react-imask';
 import {
@@ -6,12 +6,12 @@ import {
    inputClass,
    inputContainerClass,
    inputSuffixClass,
-} from './classNames';
-import ClearButton from './components/ClearButton';
-import ErrorMessage from './components/ErrorMessage';
-import Spinner from './components/Spinner';
-import type { FormInputProps } from './types';
-const PhoneInput = memo(
+} from '../classNames';
+import ClearButton from '../components/ClearButton';
+import ErrorMessage from '../components/ErrorMessage';
+import Spinner from '../components/Spinner';
+import { CommonInputProps } from '../types';
+const PhoneInput: FC<CommonInputProps> = memo(
    ({
       'aria-label': ariaLabel,
       'data-cy': dataCY,
@@ -30,7 +30,7 @@ const PhoneInput = memo(
       ref: innerRef,
       size = 'md',
       value = '',
-   }: FormInputProps<HTMLInputElement>) => {
+   }) => {
       const errorId = useId();
       const ref = useRef(null);
       const currentRef = innerRef ? innerRef : ref;

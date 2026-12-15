@@ -11,19 +11,19 @@ import { dropdownMenuClass } from '../classNames';
 import useMediaQuery from '../hooks/useMediaQuery';
 import Next from '../Icons/Next';
 import Prev from '../Icons/Prev';
-import type { FormInputProps } from '../types';
+import type { InputChangeHandler } from '../types';
 import type useDropdown from './useDropdown';
-type MenuProps = Pick<
+interface MenuProps extends Pick<
    ReturnType<typeof useDropdown>,
    'context' | 'floatingStyles' | 'getFloatingProps' | 'open' | 'refs'
-> & {
+> {
    calendar: Date;
    max?: Date;
    min?: Date;
-   onChange?: FormInputProps<HTMLInputElement>['onChange'];
+   onChange?: InputChangeHandler;
    setCalendar: Dispatch<SetStateAction<Date>>;
    setOpen: Dispatch<SetStateAction<boolean>>;
-};
+}
 const locales = {
    ru: {
       days: ['Во', 'По', 'Вт', 'Ср', 'Че', 'Пя', 'Су'],
@@ -118,19 +118,16 @@ const Menu = ({
             >
                <div
                   {...getFloatingProps()}
+                  ref={node => refs?.setFloating(node)}
+                  style={{ ...floatingStyles, ...transitionStyles }}
                   className={dropdownMenuClass(
                      '[@media(max-width:576px)]:fixed! [@media(max-width:576px)]:left-3! [@media(max-width:576px)]:right-3! [@media(max-width:576px)]:top-auto! [@media(max-width:576px)]:bottom-3! [@media(max-width:576px)]:z-50 [@media(max-width:576px)]:w-auto! [@media(max-width:576px)]:max-w-none [@media(max-width:576px)]:rounded-[20px]! [@media(min-width:577px)]:transform-none! [@media(min-width:577px)]:opacity-100! [@media(min-width:577px)]:transition-none!',
                   )}
-                  ref={node => refs?.setFloating(node)}
-                  style={{ ...floatingStyles, ...transitionStyles }}
                >
                   <div className='rounded-[14px] p-3 [@media(max-width:576px)]:p-4 [@media(max-width:576px)]:pt-3'>
                      <div className='mx-auto mb-3 hidden h-1 w-16 rounded-full bg-[#d9d9d9] [@media(max-width:576px)]:block' />
                      <div className='calendar-wrapper'>
                         <Calendar
-                           formatMonth={(_: string | undefined, date: Date) =>
-                              months[date.getMonth()]
-                           }
                            maxDate={max}
                            minDate={min}
                            next2Label={null}
@@ -139,6 +136,9 @@ const Menu = ({
                            prevLabel={<Prev />}
                            showNeighboringMonth={false}
                            value={calendar}
+                           formatMonth={(_: string | undefined, date: Date) =>
+                              months[date.getMonth()]
+                           }
                            formatShortWeekday={(
                               _: string | undefined,
                               date: Date,

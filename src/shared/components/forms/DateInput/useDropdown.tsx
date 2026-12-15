@@ -11,16 +11,16 @@ import {
 } from '@floating-ui/react';
 import type { Dispatch, SetStateAction } from 'react';
 import { useState } from 'react';
-type DateDropdownProps = {
+interface DropdownProps {
    disabled?: boolean;
    setCalendar: Dispatch<SetStateAction<Date>>;
    value?: string;
-};
+}
 const useDropdown = ({
    disabled = false,
    setCalendar,
    value = '',
-}: DateDropdownProps) => {
+}: DropdownProps) => {
    const [open, setOpen] = useState(false);
    const { refs, floatingStyles, context } = useFloating({
       open,

@@ -1,9 +1,9 @@
-import { Fragment, memo, useMemo, useRef, useState } from 'react';
-import type { FormInputProps } from '../types';
+import { FC, Fragment, memo, useMemo, useRef, useState } from 'react';
+import { DateInputProps } from '../types';
 import Control from './Control';
 import Menu from './Menu';
 import useDropdown from './useDropdown';
-const DateInput = memo(
+const DateInput: FC<DateInputProps> = memo(
    ({
       'aria-label': ariaLabel,
       'data-cy': dataCY,
@@ -24,9 +24,6 @@ const DateInput = memo(
       ref: innerRef,
       size = 'md',
       value = '',
-   }: FormInputProps<HTMLInputElement> & {
-      maxDate?: string;
-      minDate?: string;
    }) => {
       const ref = useRef(null);
       const currentRef = innerRef ? innerRef : ref;

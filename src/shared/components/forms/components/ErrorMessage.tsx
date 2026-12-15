@@ -1,11 +1,7 @@
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { errorClass } from '../classNames';
-type ErrorMessageProps = {
-   error?: string;
-   id?: string;
-   size?: 'lg' | 'md' | 'sm';
-};
+import { ErrorMessageProps } from '../types';
 const ErrorMessage = memo(
    ({ error = '', size = 'md', id }: ErrorMessageProps) => {
       const { t } = useTranslation('validation');

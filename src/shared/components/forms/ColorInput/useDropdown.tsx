@@ -10,10 +10,10 @@ import {
    useRole,
 } from '@floating-ui/react';
 import { useState } from 'react';
-type ColorDropdownProps = {
+interface DropdownProps {
    disabled?: boolean;
-};
-const useDropdown = ({ disabled = false }: ColorDropdownProps) => {
+}
+const useDropdown = ({ disabled = false }: DropdownProps) => {
    const [open, setOpen] = useState(false);
    const { refs, floatingStyles, context } = useFloating({
       open,

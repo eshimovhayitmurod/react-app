@@ -7,10 +7,10 @@ import {
 import { useCallback } from 'react';
 import { dropdownMenuClass } from '../classNames';
 import useMediaQuery from '../hooks/useMediaQuery';
-import type { FormInputProps } from '../types';
+import type { InputChangeHandler } from '../types';
 import Option from './Option';
 import type useDropdown from './useDropdown';
-type MenuProps = Pick<
+interface MenuProps extends Pick<
    ReturnType<typeof useDropdown>,
    | 'activeIndex'
    | 'context'
@@ -21,13 +21,13 @@ type MenuProps = Pick<
    | 'refs'
    | 'setActiveIndex'
    | 'setOpen'
-> & {
+> {
    dataCY?: string;
    listRef: ReturnType<typeof useDropdown>['listRef'];
-   onChange?: FormInputProps<HTMLInputElement>['onChange'];
+   onChange?: InputChangeHandler;
    options: Array<{ label: string; value: string }>;
    value?: string;
-};
+}
 const Menu = ({
    activeIndex,
    context,

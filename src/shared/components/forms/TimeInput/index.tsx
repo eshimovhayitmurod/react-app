@@ -1,10 +1,10 @@
-import { Fragment, memo, useEffect, useRef } from 'react';
-import type { FormInputProps } from '../types';
+import { FC, Fragment, memo, useEffect, useRef } from 'react';
+import { TimeInputProps } from '../types';
 import { options } from './constants';
 import Control from './Control';
 import Menu from './Menu';
 import useDropdown from './useDropdown';
-const TimeInput = memo(
+const TimeInput: FC<TimeInputProps> = memo(
    ({
       'aria-label': ariaLabel,
       'data-cy': dataCY,
@@ -24,10 +24,6 @@ const TimeInput = memo(
       seconds = true,
       size = 'md',
       value,
-   }: Omit<FormInputProps<HTMLInputElement>, 'value' | 'onChange'> & {
-      onChange?: FormInputProps<HTMLInputElement>['onChange'];
-      seconds?: boolean;
-      value?: string;
    }) => {
       const ref = useRef(null);
       const currentRef = innerRef ? innerRef : ref;

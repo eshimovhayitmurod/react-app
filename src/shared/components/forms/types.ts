@@ -1,29 +1,94 @@
-import type { AutoFill, FocusEventHandler, Ref, SyntheticEvent } from 'react';
+import type {
+   AutoFill,
+   FocusEventHandler,
+   ReactNode,
+   Ref,
+   SyntheticEvent,
+} from 'react';
+import { MaskType } from './MaskInput/config';
 export type FormAutoComplete = AutoFill;
 export type FormControlSize = 'lg' | 'md' | 'sm';
-export type FormChangeEvent<TElement extends HTMLElement = HTMLInputElement> =
+export interface ErrorMessageProps {
+   error?: string;
+   id?: string;
+   size?: FormControlSize;
+}
+export interface LabelProps {
+   children?: ReactNode;
+   htmlFor?: string;
+   isRequired?: boolean;
+   size?: FormControlSize;
+}
+type FormChangeEvent<TElement extends HTMLElement = HTMLInputElement> =
    | Event
    | SyntheticEvent<TElement>;
 export type FormChangeHandler<
    TValue,
    TElement extends HTMLElement = HTMLInputElement,
 > = (value: TValue, options?: { event: FormChangeEvent<TElement> }) => void;
-export type FormInputProps<TElement extends HTMLElement = HTMLInputElement> = {
+export type InputChangeHandler<
+   TElement extends HTMLElement = HTMLInputElement,
+> = FormChangeHandler<string, TElement>;
+interface BaseInputProps<TElement extends HTMLElement = HTMLInputElement> {
    'aria-label'?: string;
    'data-cy'?: string;
-   autoComplete?: FormAutoComplete;
-   background?: string;
-   clearable?: boolean;
    disabled?: boolean;
    error?: string;
    id?: string;
-   loading?: boolean;
    name?: string;
-   onBlur?: FocusEventHandler<TElement>;
-   onChange?: FormChangeHandler<string, TElement>;
-   onFocus?: FocusEventHandler<TElement>;
-   placeholder?: string;
    ref?: Ref<TElement>;
    size?: FormControlSize;
+}
+export interface FormInputProps<
+   TElement extends HTMLElement = HTMLInputElement,
+> extends BaseInputProps<TElement> {
+   autoComplete?: FormAutoComplete;
+   background?: string;
+   clearable?: boolean;
+   loading?: boolean;
+   onBlur?: FocusEventHandler<TElement>;
+   onChange?: InputChangeHandler<TElement>;
+   onFocus?: FocusEventHandler<TElement>;
+   placeholder?: string;
    value?: string;
-};
+}
+export interface CommonInputProps extends FormInputProps<HTMLInputElement> {}
+export interface TextInputProps extends FormInputProps<HTMLInputElement> {
+   maxLength?: number;
+}
+export interface TimeInputProps extends FormInputProps<HTMLInputElement> {
+   seconds?: boolean;
+}
+export interface NumberInputProps extends FormInputProps<HTMLInputElement> {
+   max?: string | number;
+   min?: string | number;
+   normalizeOnBlur?: boolean;
+   scale?: number;
+}
+export interface DateInputProps extends FormInputProps<HTMLInputElement> {
+   maxDate?: string;
+   minDate?: string;
+}
+export interface MaskInputProps extends FormInputProps<HTMLInputElement> {
+   type?: MaskType;
+}
+export interface TextareaProps extends FormInputProps<HTMLTextAreaElement> {
+   maxLength?: number;
+}
+export interface CheckboxInputProps extends BaseInputProps<HTMLInputElement> {
+   onChange?: FormChangeHandler<boolean, HTMLInputElement>;
+   rounded?: boolean;
+   value: boolean;
+}
+export interface SwitchInputProps extends BaseInputProps<HTMLInputElement> {
+   onChange?: FormChangeHandler<boolean, HTMLInputElement>;
+   value?: boolean;
+}
+export interface OTPInputProps extends BaseInputProps<HTMLInputElement> {
+   autoFocus?: boolean;
+   length?: number;
+   onChange?: InputChangeHandler;
+   onFocus?: FocusEventHandler<HTMLInputElement>;
+   placeholder?: string;
+   value?: string;
+}

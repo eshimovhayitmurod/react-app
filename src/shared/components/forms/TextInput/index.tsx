@@ -1,21 +1,26 @@
-import { memo, useId, useRef } from 'react';
+import { FC, memo, useId, useMemo, useRef } from 'react';
 import {
    containerClass,
-   textareaClass,
-   textareaContainerClass,
-} from './classNames';
-import ErrorMessage from './components/ErrorMessage';
-import type { FormInputProps } from './types';
-const Textarea = memo(
+   inputClass,
+   inputContainerClass,
+   inputSuffixClass,
+} from '../classNames';
+import ClearButton from '../components/ClearButton';
+import ErrorMessage from '../components/ErrorMessage';
+import Spinner from '../components/Spinner';
+import { TextInputProps } from '../types';
+const TextInput: FC<TextInputProps> = memo(
    ({
       'aria-label': ariaLabel,
       'data-cy': dataCY,
       autoComplete,
       background = '(--color-input-bg-color)',
+      clearable = false,
       disabled = false,
       error = '',
       id,
-      maxLength = 1000,
+      loading = false,
+      maxLength = 255,
       name,
       onBlur,
       onChange,
@@ -24,25 +29,31 @@ const Textarea = memo(
       ref: innerRef,
       size = 'md',
       value = '',
-   }: FormInputProps<HTMLTextAreaElement> & { maxLength?: number }) => {
+   }) => {
       const errorId = useId();
       const ref = useRef(null);
       const currentRef = innerRef ? innerRef : ref;
+      const hasSuffix = useMemo(
+         () => !!loading || (!!clearable && !disabled && value),
+         [loading, clearable, disabled, value],
+      );
       const classNameOptions = {
          background,
+         clearable: !!clearable,
          disabled: !!disabled,
          error: !!error,
+         loading: !!loading,
          size,
       };
       return (
          <div className={containerClass(classNameOptions)}>
-            <div className={textareaContainerClass(classNameOptions)}>
-               <textarea
+            <div className={inputContainerClass(classNameOptions)}>
+               <input
                   aria-describedby={error ? errorId : undefined}
                   aria-invalid={!!error}
                   aria-label={ariaLabel}
                   autoComplete={autoComplete}
-                  className={textareaClass(classNameOptions)}
+                  className={inputClass(classNameOptions)}
                   data-cy={dataCY}
                   disabled={!!disabled}
                   id={id}
@@ -53,12 +64,22 @@ const Textarea = memo(
                   onFocus={onFocus}
                   placeholder={placeholder}
                   ref={currentRef}
+                  type='text'
                   value={value}
                />
+               {hasSuffix && (
+                  <div className={inputSuffixClass(classNameOptions)}>
+                     {loading ? (
+                        <Spinner />
+                     ) : (
+                        <ClearButton onChange={onChange} ref={currentRef} />
+                     )}
+                  </div>
+               )}
             </div>
             <ErrorMessage size={size} id={errorId} error={error} />
          </div>
       );
    },
 );
-export default Textarea;
+export default TextInput;

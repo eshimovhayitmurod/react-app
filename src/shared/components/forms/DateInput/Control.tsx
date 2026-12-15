@@ -13,9 +13,12 @@ import ClearButton from '../components/ClearButton';
 import ErrorMessage from '../components/ErrorMessage';
 import Spinner from '../components/Spinner';
 import Down from '../Icons/Down';
-import type { FormInputProps } from '../types';
+import { FormInputProps } from '../types';
 import type useDropdown from './useDropdown';
-type ControlProps = Omit<FormInputProps<HTMLInputElement>, 'ref' | 'value'> & {
+interface ControlProps extends Omit<
+   FormInputProps<HTMLInputElement>,
+   'ref' | 'value'
+> {
    ariaLabel?: string;
    background?: string;
    dataCY?: string;
@@ -25,7 +28,7 @@ type ControlProps = Omit<FormInputProps<HTMLInputElement>, 'ref' | 'value'> & {
    ref?: Ref<HTMLInputElement>;
    refs: ReturnType<typeof useDropdown>['refs'];
    value?: string;
-};
+}
 const Control = ({
    ariaLabel,
    autoComplete,

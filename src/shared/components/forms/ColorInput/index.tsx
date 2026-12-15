@@ -1,9 +1,9 @@
-import { Fragment, memo, useRef } from 'react';
-import type { FormInputProps } from '../types';
+import { FC, Fragment, memo, useRef } from 'react';
+import { CommonInputProps } from '../types';
 import Control from './Control';
 import Menu from './Menu';
 import useDropdown from './useDropdown';
-const ColorInput = memo(
+const ColorInput: FC<CommonInputProps> = memo(
    ({
       'aria-label': ariaLabel,
       'data-cy': dataCY,
@@ -22,7 +22,7 @@ const ColorInput = memo(
       ref: innerRef,
       size = 'md',
       value,
-   }: FormInputProps<HTMLInputElement>) => {
+   }) => {
       const ref = useRef(null);
       const currentRef = innerRef ? innerRef : ref;
       const {

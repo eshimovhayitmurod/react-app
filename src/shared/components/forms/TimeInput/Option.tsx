@@ -1,6 +1,6 @@
 import { memo, useMemo } from 'react';
 import type useDropdown from './useDropdown';
-type OptionProps = {
+interface OptionProps {
    activeIndex: ReturnType<typeof useDropdown>['activeIndex'];
    dataCY?: string;
    getItemProps: ReturnType<typeof useDropdown>['getItemProps'];
@@ -10,7 +10,7 @@ type OptionProps = {
    option: { isDisabled?: boolean; label: string; value: string };
    setActiveIndex: ReturnType<typeof useDropdown>['setActiveIndex'];
    value?: string;
-};
+}
 const Option = memo(
    ({
       activeIndex = 0,

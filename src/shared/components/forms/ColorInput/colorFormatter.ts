@@ -4,21 +4,18 @@ type RGBColor = {
    g?: number;
    r?: number;
 };
-
 type HSLColor = {
    a?: number;
    h?: number;
    l?: number;
    s?: number;
 };
-
 type HSVColor = {
    a?: number;
    h?: number;
    s?: number;
    v?: number;
 };
-
 export const hexToRgba = (hex = '') => {
    hex = hex.replace(/^#/, '');
    if (hex.length === 3 || hex.length === 4) {

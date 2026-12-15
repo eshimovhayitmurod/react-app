@@ -1,5 +1,6 @@
 import { PageTitle } from '@shared/components';
 import {
+   CheckboxInput,
    ColorInput,
    DateInput,
    Editor,
@@ -73,6 +74,7 @@ const FormsDemo = () => {
    const [selected, setSelected] = useState<SelectValue>(options[0]);
    const [text, setText] = useState('Demo matn');
    const [time, setTime] = useState('09:30:00');
+   const [checked, setChecked] = useState(false);
    const [selectedMany, setSelectedMany] = useState<SelectValue>([
       options[1],
       options[2],
@@ -346,9 +348,7 @@ const FormsDemo = () => {
                         />
                      </div>
                      <div className={fieldClass}>
-                        <Label htmlFor='demo-switch' size={inputSize}>
-                           SwitchInput
-                        </Label>
+                        <Label size={inputSize}>SwitchInput</Label>
                         <div className='flex min-h-11 items-center gap-3'>
                            <SwitchInput
                               {...inputProps}
@@ -356,9 +356,24 @@ const FormsDemo = () => {
                               onChange={setEnabled}
                               value={enabled}
                            />
-                           <span className='text-sm'>
+                           <label htmlFor='demo-switch' className='text-sm'>
                               {enabled ? 'Yoqilgan' : 'O‘chirilgan'}
-                           </span>
+                           </label>
+                        </div>
+                     </div>
+                     <div className={fieldClass}>
+                        <Label size={inputSize}>CheckboxInput</Label>
+                        <div className='flex min-h-11 items-center gap-3'>
+                           <CheckboxInput
+                              disabled={disabled}
+                              id='demo-checkbox'
+                              onChange={setChecked}
+                              size={inputSize}
+                              value={checked}
+                           />
+                           <label htmlFor='demo-checkbox' className='text-sm'>
+                              {checked ? 'Yoqilgan' : 'O‘chirilgan'}
+                           </label>
                         </div>
                      </div>
                   </div>

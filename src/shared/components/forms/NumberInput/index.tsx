@@ -1,4 +1,4 @@
-import type { ChangeEvent, FocusEvent } from 'react';
+import type { ChangeEvent, FC, FocusEvent } from 'react';
 import { memo, useCallback, useId, useMemo, useRef } from 'react';
 import {
    containerClass,
@@ -9,9 +9,9 @@ import {
 import ClearButton from '../components/ClearButton';
 import ErrorMessage from '../components/ErrorMessage';
 import Spinner from '../components/Spinner';
-import type { FormInputProps } from '../types';
+import { NumberInputProps } from '../types';
 import { normalizeNumberString, parseValue } from './helpers';
-const NumberInput = memo(
+const NumberInput: FC<NumberInputProps> = memo(
    ({
       'aria-label': ariaLabel,
       'data-cy': dataCY,
@@ -34,11 +34,6 @@ const NumberInput = memo(
       scale = 2,
       size = 'md',
       value = '',
-   }: FormInputProps<HTMLInputElement> & {
-      max?: string | number;
-      min?: string | number;
-      normalizeOnBlur?: boolean;
-      scale?: number;
    }) => {
       const errorId = useId();
       const ref = useRef(null);

@@ -1,3 +1,4 @@
+export { default as CheckboxInput } from './CheckboxInput';
 export { default as ColorInput } from './ColorInput';
 export { default as DateInput } from './DateInput';
 export { default as Editor } from './Editor';

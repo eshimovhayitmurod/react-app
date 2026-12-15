@@ -1,67 +1,17 @@
-import { memo, useId, useMemo, useRef } from 'react';
+import { FC, memo, useId, useMemo, useRef } from 'react';
 import { IMask, IMaskInput } from 'react-imask';
 import {
    containerClass,
    inputClass,
    inputContainerClass,
    inputSuffixClass,
-} from './classNames';
-import ClearButton from './components/ClearButton';
-import ErrorMessage from './components/ErrorMessage';
-import Spinner from './components/Spinner';
-import type { FormInputProps } from './types';
-type MaskConfig = {
-   mask: string | Array<{ mask: string }>;
-   transform: (value: string) => string;
-   value: string;
-};
-const types = [
-   {
-      mask: '00000000000000000000',
-      transform: value => value,
-      value: 'account',
-   },
-   {
-      mask: '000000000',
-      transform: value => value,
-      value: 'tin',
-   },
-   {
-      mask: '00000',
-      transform: value => value,
-      value: 'mfo',
-   },
-   {
-      mask: 'aa 0000000',
-      transform: value => value.replace(' ', '').toUpperCase(),
-      value: 'passport',
-   },
-   {
-      mask: '00000000000000',
-      transform: value => value,
-      value: 'pinfl',
-   },
-   {
-      mask: '00/00',
-      transform: value => value,
-      value: 'card-expire',
-   },
-   {
-      mask: '0000 0000 0000 0000',
-      transform: value => value.replace(/ /g, ''),
-      value: 'card',
-   },
-   {
-      mask: [{ mask: '00 a 000 aa' }, { mask: '00 000 aaa' }],
-      transform: value => value.toUpperCase(),
-      value: 'transport-number',
-   },
-] as const satisfies readonly MaskConfig[];
-const typesList = types.map(type => type?.value);
-type MaskInputProps = FormInputProps<HTMLInputElement> & {
-   type?: (typeof types)[number]['value'];
-};
-const MaskInput = memo(
+} from '../classNames';
+import ClearButton from '../components/ClearButton';
+import ErrorMessage from '../components/ErrorMessage';
+import Spinner from '../components/Spinner';
+import { MaskInputProps } from '../types';
+import { types, typesList } from './config';
+const MaskInput: FC<MaskInputProps> = memo(
    ({
       'aria-label': ariaLabel,
       'data-cy': dataCY,
@@ -81,7 +31,7 @@ const MaskInput = memo(
       size = 'md',
       type = 'tin',
       value = '',
-   }: MaskInputProps) => {
+   }) => {
       const errorId = useId();
       const ref = useRef(null);
       const currentRef = innerRef ? innerRef : ref;

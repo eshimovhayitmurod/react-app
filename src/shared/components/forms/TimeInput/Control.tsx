@@ -1,4 +1,3 @@
-import type { Ref } from 'react';
 import { useId, useMemo } from 'react';
 import { IMask, IMaskInput } from 'react-imask';
 import {
@@ -12,18 +11,15 @@ import ClearButton from '../components/ClearButton';
 import ErrorMessage from '../components/ErrorMessage';
 import Spinner from '../components/Spinner';
 import Clock from '../Icons/Clock';
-import type { FormInputProps } from '../types';
+import { FormInputProps } from '../types';
 import type useDropdown from './useDropdown';
-type ControlProps = Omit<FormInputProps<HTMLInputElement>, 'ref' | 'value'> & {
+interface ControlProps extends FormInputProps<HTMLInputElement> {
    ariaLabel?: string;
-   background?: string;
    dataCY?: string;
    getReferenceProps: ReturnType<typeof useDropdown>['getReferenceProps'];
-   ref?: Ref<HTMLInputElement>;
    refs: ReturnType<typeof useDropdown>['refs'];
    seconds?: boolean;
-   value?: string;
-};
+}
 const maskOptions = {
    autofix: true,
    blocks: {

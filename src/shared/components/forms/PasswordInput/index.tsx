@@ -1,4 +1,4 @@
-import { memo, useId, useMemo, useRef, useState } from 'react';
+import { FC, memo, useId, useMemo, useRef, useState } from 'react';
 import {
    containerClass,
    dropdownContainerClass,
@@ -11,8 +11,8 @@ import ErrorMessage from '../components/ErrorMessage';
 import Spinner from '../components/Spinner';
 import Close from '../Icons/Close';
 import Open from '../Icons/Open';
-import type { FormInputProps } from '../types';
-const PasswordInput = memo(
+import { CommonInputProps } from '../types';
+const PasswordInput: FC<CommonInputProps> = memo(
    ({
       'aria-label': ariaLabel,
       'data-cy': dataCY,
@@ -31,7 +31,7 @@ const PasswordInput = memo(
       ref: innerRef,
       size = 'md',
       value = '',
-   }: FormInputProps<HTMLInputElement>) => {
+   }) => {
       const errorId = useId();
       const ref = useRef<HTMLInputElement | null>(null);
       const currentRef = innerRef ? innerRef : ref;
