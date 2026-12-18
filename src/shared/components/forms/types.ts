@@ -84,11 +84,16 @@ export interface SwitchInputProps extends BaseInputProps<HTMLInputElement> {
    onChange?: FormChangeHandler<boolean, HTMLInputElement>;
    value?: boolean;
 }
-export interface OTPInputProps extends BaseInputProps<HTMLInputElement> {
+export interface OTPInputProps<
+   TElement extends HTMLElement = HTMLInputElement,
+> extends BaseInputProps<HTMLInputElement> {
    autoFocus?: boolean;
+   background?: string;
    length?: number;
-   onChange?: InputChangeHandler;
-   onFocus?: FocusEventHandler<HTMLInputElement>;
+   onChange?: InputChangeHandler<TElement>;
+   onComplete?: InputChangeHandler<TElement>;
+   onFocus?: FocusEventHandler<TElement>;
    placeholder?: string;
+   type?: 'number' | 'text';
    value?: string;
 }

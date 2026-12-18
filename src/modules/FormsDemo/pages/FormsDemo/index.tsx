@@ -187,6 +187,51 @@ const FormsDemo = () => {
 
             <form className='flex flex-col gap-5' onSubmit={handleSubmit}>
                <DemoCard
+                  title='Maxsus elementlar'
+                  description='Tasdiqlash kodi, kalit elementlarini sinang.'
+               >
+                  <div className='grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3'>
+                     <div className={fieldClass}>
+                        <Label size={inputSize}>OTPInput (5 raqam)</Label>
+                        <OTPInput
+                           {...inputProps}
+                           id='demo-otp'
+                           onChange={setOtp}
+                           value={otp}
+                        />
+                     </div>
+                     <div className={fieldClass}>
+                        <Label size={inputSize}>SwitchInput</Label>
+                        <div className='flex min-h-11 items-center gap-3'>
+                           <SwitchInput
+                              {...inputProps}
+                              id='demo-switch'
+                              onChange={setEnabled}
+                              value={enabled}
+                           />
+                           <label htmlFor='demo-switch' className='text-sm'>
+                              {enabled ? 'Yoqilgan' : 'O‘chirilgan'}
+                           </label>
+                        </div>
+                     </div>
+                     <div className={fieldClass}>
+                        <Label size={inputSize}>CheckboxInput</Label>
+                        <div className='flex min-h-11 items-center gap-3'>
+                           <CheckboxInput
+                              disabled={disabled}
+                              id='demo-checkbox'
+                              onChange={setChecked}
+                              size={inputSize}
+                              value={checked}
+                           />
+                           <label htmlFor='demo-checkbox' className='text-sm'>
+                              {checked ? 'Yoqilgan' : 'O‘chirilgan'}
+                           </label>
+                        </div>
+                     </div>
+                  </div>
+               </DemoCard>
+               <DemoCard
                   title='Matn va raqam'
                   description='Yozish, tozalash, formatlash va chegaralarni sinang.'
                >
@@ -332,50 +377,7 @@ const FormsDemo = () => {
                      </div>
                   </div>
                </DemoCard>
-               <DemoCard
-                  title='Maxsus elementlar'
-                  description='Tasdiqlash kodi, kalit elementlarini sinang.'
-               >
-                  <div className='grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3'>
-                     <div className={fieldClass}>
-                        <Label size={inputSize}>OTPInput (5 raqam)</Label>
-                        <OTPInput
-                           {...inputProps}
-                           onChange={setOtp}
-                           value={otp}
-                        />
-                     </div>
-                     <div className={fieldClass}>
-                        <Label size={inputSize}>SwitchInput</Label>
-                        <div className='flex min-h-11 items-center gap-3'>
-                           <SwitchInput
-                              {...inputProps}
-                              id='demo-switch'
-                              onChange={setEnabled}
-                              value={enabled}
-                           />
-                           <label htmlFor='demo-switch' className='text-sm'>
-                              {enabled ? 'Yoqilgan' : 'O‘chirilgan'}
-                           </label>
-                        </div>
-                     </div>
-                     <div className={fieldClass}>
-                        <Label size={inputSize}>CheckboxInput</Label>
-                        <div className='flex min-h-11 items-center gap-3'>
-                           <CheckboxInput
-                              disabled={disabled}
-                              id='demo-checkbox'
-                              onChange={setChecked}
-                              size={inputSize}
-                              value={checked}
-                           />
-                           <label htmlFor='demo-checkbox' className='text-sm'>
-                              {checked ? 'Yoqilgan' : 'O‘chirilgan'}
-                           </label>
-                        </div>
-                     </div>
-                  </div>
-               </DemoCard>
+
                <DemoCard
                   title='File Uploader'
                   description='Fayl yuklash elementini sinang.'
