@@ -154,8 +154,9 @@ const OTPInput: FC<OTPInputProps> = memo(
       }, []);
       const __onChange = useCallback(
          (index: number, inputValue: string) => {
-            const sanitized =
-               type === 'number' ? inputValue.replace(/\D/g, '') : inputValue;
+            const sanitized = (
+               type === 'number' ? inputValue.replace(/\D/g, '') : inputValue
+            ).replace(/\ /g, '');
             if (!sanitized) {
                const next = [...digits];
                next[index] = '';
