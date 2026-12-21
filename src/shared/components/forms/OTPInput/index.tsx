@@ -1,5 +1,5 @@
 import { OTPInputProps } from '@shared/components/forms/types';
-import type { FocusEventHandler, RefObject } from 'react';
+import type { RefObject } from 'react';
 import {
    ClipboardEvent,
    FC,
@@ -10,103 +10,9 @@ import {
    useMemo,
    useRef,
 } from 'react';
-import { otpContainerClass, otpInputClass } from '../lib/classNames/otp';
-import { FormControlSize } from '../types';
+import { otpContainerClass } from '../lib/classNames/otp';
+import Input from './Input';
 type InputRefs = RefObject<(HTMLInputElement | null)[]>;
-interface InputProps {
-   __onChange: (index: number, value: string) => void;
-   __onFocus?: FocusEventHandler<HTMLInputElement>;
-   __onKeyDown: (index: number, event: KeyboardEvent<HTMLInputElement>) => void;
-   __onPaste: (event: ClipboardEvent<HTMLInputElement>) => void;
-   ariaLabel?: string;
-   background?: string;
-   dataCY?: string;
-   disabled?: boolean;
-   error?: string;
-   index: number;
-   inputRefs: InputRefs;
-   name?: string;
-   placeholder?: string;
-   size: FormControlSize;
-   type?: 'number' | 'text';
-   value: string;
-}
-const Input: FC<InputProps> = memo(
-   ({
-      __onChange,
-      __onFocus,
-      __onKeyDown,
-      __onPaste,
-      ariaLabel,
-      background = '(--color-input-bg-color)',
-      dataCY,
-      disabled = false,
-      error,
-      index,
-      inputRefs,
-      name,
-      placeholder,
-      size,
-      type,
-      value,
-   }) => {
-      const classNameOptions = {
-         background,
-         disabled: !!disabled,
-         error: !!error,
-         size,
-      };
-      const Placeholder = useMemo(() => {
-         const Placeholder = placeholder
-            ? placeholder.slice(index, index + 1)
-            : undefined;
-         return Placeholder;
-      }, [placeholder, index]);
-      const ariaInvalid = useMemo(
-         () => typeof error === 'string' && !!error,
-         [error],
-      );
-      const AriaLabel = useMemo(() => {
-         const isValid = typeof ariaLabel === 'string' && ariaLabel;
-         const AriaLabel = isValid ? ariaLabel + ' ' + (index + 1) : undefined;
-         return AriaLabel;
-      }, [ariaLabel, index]);
-      const DataCY = useMemo(() => {
-         const isValid = typeof dataCY === 'string' && dataCY;
-         const DataCY = isValid ? dataCY + ' ' + (index + 1) : undefined;
-         return DataCY;
-      }, [dataCY, index]);
-      const Name = useMemo(() => {
-         const isValid = typeof name === 'string' && name;
-         const Name = isValid ? name + ' ' + (index + 1) : undefined;
-         return Name;
-      }, [name, index]);
-      return (
-         <input
-            aria-invalid={ariaInvalid}
-            aria-label={AriaLabel}
-            autoComplete={index === 0 ? 'one-time-code' : 'off'}
-            className={otpInputClass(classNameOptions)}
-            data-cy={DataCY}
-            disabled={disabled}
-            inputMode={type === 'number' ? 'numeric' : 'text'}
-            key={index}
-            maxLength={1}
-            name={Name}
-            onChange={event => __onChange(index, event.target.value)}
-            onFocus={__onFocus}
-            onKeyDown={event => __onKeyDown(index, event)}
-            onPaste={__onPaste}
-            placeholder={Placeholder}
-            type='text'
-            value={value}
-            ref={node => {
-               inputRefs.current[index] = node;
-            }}
-         />
-      );
-   },
-);
 const OTPInput: FC<OTPInputProps> = memo(
    ({
       'aria-label': ariaLabel,
@@ -224,10 +130,6 @@ const OTPInput: FC<OTPInputProps> = memo(
          >
             {digits.map((value, index) => (
                <Input
-                  __onChange={__onChange}
-                  __onFocus={onFocus}
-                  __onKeyDown={__onKeyDown}
-                  __onPaste={__onPaste}
                   ariaLabel={ariaLabel}
                   background={background}
                   dataCY={dataCY}
@@ -236,6 +138,10 @@ const OTPInput: FC<OTPInputProps> = memo(
                   index={index}
                   inputRefs={inputRefs}
                   name={name}
+                  onChange={__onChange}
+                  onFocus={onFocus}
+                  onKeyDown={__onKeyDown}
+                  onPaste={__onPaste}
                   placeholder={Placeholder}
                   size={size}
                   type={type}
