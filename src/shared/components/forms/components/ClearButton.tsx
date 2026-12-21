@@ -1,4 +1,4 @@
-import type { MouseEvent, Ref } from 'react';
+import type { FC, MouseEvent, Ref } from 'react';
 import { memo, useCallback } from 'react';
 import { clearButtonClass } from '../lib/classNames';
 import type { FormChangeHandler } from '../types';
@@ -6,7 +6,7 @@ interface ClearButtonProps {
    onChange?: FormChangeHandler<string>;
    ref?: Ref<HTMLInputElement>;
 }
-const ClearButton = memo(({ onChange, ref }: ClearButtonProps) => {
+const ClearButton: FC<ClearButtonProps> = memo(({ onChange, ref }) => {
    const onClick = useCallback(
       (event: MouseEvent<HTMLButtonElement>) => {
          onChange?.('', event.nativeEvent);

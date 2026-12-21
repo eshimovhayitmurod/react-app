@@ -1,9 +1,9 @@
-import { memo, useMemo } from 'react';
+import { FC, memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { errorClass } from '../lib/classNames';
 import { ErrorMessageProps } from '../types';
-const ErrorMessage = memo(
-   ({ error = '', size = 'md', id }: ErrorMessageProps) => {
+const ErrorMessage: FC<ErrorMessageProps> = memo(
+   ({ error = '', size = 'md', id }) => {
       const { t } = useTranslation('validation');
       const isError = useMemo(() => !!error, [error]);
       return (

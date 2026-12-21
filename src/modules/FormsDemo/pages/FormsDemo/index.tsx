@@ -372,7 +372,11 @@ const FormsDemo = () => {
                      <div className={fieldClass}>
                         <FileInput
                            {...inputProps}
-                           onChange={setFiles}
+                           onChange={(file) =>
+                              setFiles(
+                                 Array.isArray(file) ? (file[0] ?? null) : file,
+                              )
+                           }
                            // multiple={false}
                            value={files}
                         />

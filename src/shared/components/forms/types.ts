@@ -75,6 +75,18 @@ export interface MaskInputProps extends FormInputProps<HTMLInputElement> {
 export interface TextareaProps extends FormInputProps<HTMLTextAreaElement> {
    maxLength?: number;
 }
+type FileInputBaseProps = BaseInputProps<HTMLInputElement> & {
+   accept?: Record<string, string[]>;
+   maxFiles?: number;
+   maxSize?: number;
+   minSize?: number;
+   preview?: 'list' | 'image';
+};
+export interface FileInputProps extends FileInputBaseProps {
+   multiple?: boolean;
+   onChange?(value: File[] | File | null): void;
+   value?: File[] | File | null;
+}
 export interface CheckboxInputProps extends BaseInputProps<HTMLInputElement> {
    onChange?: FormChangeHandler<boolean, HTMLInputElement>;
    rounded?: boolean;

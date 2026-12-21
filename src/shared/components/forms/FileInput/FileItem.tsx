@@ -1,14 +1,14 @@
 import { prettyFileSize } from '@shared/helpers/prettyData';
-import { memo, useCallback, useMemo } from 'react';
-type FileItemProps = {
+import { FC, memo, useCallback, useMemo } from 'react';
+interface FileItemProps {
    index?: number;
    isEnabled?: boolean;
    name?: string;
    onChange?: (files: File[]) => void;
    size?: number;
    value?: File[];
-};
-const FileItem = memo(
+}
+const FileItem: FC<FileItemProps> = memo(
    ({
       index = 0,
       isEnabled = false,
@@ -16,7 +16,7 @@ const FileItem = memo(
       onChange,
       size = 0,
       value = [],
-   }: FileItemProps) => {
+   }) => {
       const fileSize = useMemo(() => prettyFileSize(size), [size]);
       const removeFile = useCallback(() => {
          if (typeof onChange === 'function') {

@@ -1,42 +1,21 @@
 import { prettyFileSize } from '@shared/helpers/prettyData';
-import { memo, useCallback, useMemo } from 'react';
+import { FC, memo, useCallback, useId, useMemo } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { useTranslation } from 'react-i18next';
 import ErrorMessage from '../components/ErrorMessage';
 import Upload from '../Icons/Upload';
 import { containerClass } from '../lib/classNames';
-import { FormControlSize } from '../types';
+import { FileInputProps } from '../types';
 import FileItem from './FileItem';
 import ImageItem from './ImageItem';
-type FileInputBaseProps = {
-   accept?: Record<string, string[]>;
-   disabled?: boolean;
-   error?: string;
-   maxFiles?: number;
-   maxSize?: number;
-   minSize?: number;
-   name?: string;
-   preview?: 'list' | 'image';
-   size: FormControlSize;
-};
-type FileInputProps = FileInputBaseProps &
-   (
-      | {
-           multiple: true;
-           onChange?: (files: File[]) => void;
-           value?: File[];
-        }
-      | {
-           multiple?: false;
-           onChange?: (file: File | null) => void;
-           value?: File | null;
-        }
-   );
-const FileInput = memo(
+const FileInput: FC<FileInputProps> = memo(
    ({
+      'aria-label': ariaLabel,
+      'data-cy': dataCY,
       accept,
       disabled = false,
       error = '',
+      id,
       maxFiles = 10,
       maxSize = 20971520,
       minSize = 0,
@@ -44,10 +23,12 @@ const FileInput = memo(
       name,
       onChange,
       preview = 'list',
+      ref,
       size = 'md',
       value,
-   }: FileInputProps) => {
+   }) => {
       const { t } = useTranslation('common');
+      const errorId = useId();
       const isError = !!error;
       const memoizedValue = useMemo(
          () => (Array.isArray(value) ? value : value ? [value] : []),
@@ -129,7 +110,15 @@ const FileInput = memo(
                <div className='border border-(--file-uploader-border-color) rounded-[14px] p-2'>
                   <div className='grid grid-cols-1 gap-2'>
                      <div {...getRootProps()} className={uploaderClass}>
-                        <input {...getInputProps()} name={name} />
+                        <input
+                           {...getInputProps()}
+                           aria-describedby={error ? errorId : undefined}
+                           aria-label={ariaLabel}
+                           data-cy={dataCY}
+                           id={id}
+                           name={name}
+                           ref={ref}
+                        />
                         <div className='font-medium'>
                            {isDragActive ? (
                               <p className='text-[20px] text-(--file-uploader-main-text-color)'>
@@ -192,7 +181,7 @@ const FileInput = memo(
                      )}
                   </div>
                </div>
-               <ErrorMessage size={size} error={error} />
+               <ErrorMessage size={size} error={error} id={errorId} />
             </div>
          </div>
       );

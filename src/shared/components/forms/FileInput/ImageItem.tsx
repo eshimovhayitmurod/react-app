@@ -1,15 +1,15 @@
 import { X } from 'lucide-react';
-import { memo, useCallback, useEffect, useState } from 'react';
+import { FC, memo, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-type ImageItemProps = {
+interface ImageItemProps {
    file: File;
    index: number;
    isEnabled?: boolean;
    onChange?: (files: File[]) => void;
    value: File[];
-};
-const ImageItem = memo(
-   ({ file, index, isEnabled = false, onChange, value }: ImageItemProps) => {
+}
+const ImageItem: FC<ImageItemProps> = memo(
+   ({ file, index, isEnabled = false, onChange, value }) => {
       const { t } = useTranslation('common');
       const [src, setSrc] = useState('');
       useEffect(() => {
