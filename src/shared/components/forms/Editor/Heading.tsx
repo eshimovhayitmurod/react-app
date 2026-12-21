@@ -125,11 +125,11 @@ const Heading = ({
                               aria-selected={false}
                               className='w-full px-3 hover:bg-(--editor-menu-item-hover-bg-color) hover:text-(--editor-menu-item-hover-color) focus:bg-(--editor-menu-item-hover-bg-color) focus:text-(--editor-menu-item-hover-color) rounded-xl cursor-pointer text-[14px] text-(--editor-toolbar-color) font-medium outline-none border-none h-9 flex items-center'
                               key={index}
+                              role='option'
+                              tabIndex={-1}
                               ref={node => {
                                  listRef.current[index] = node;
                               }}
-                              role='option'
-                              tabIndex={-1}
                            >
                               {t('editor.heading_level', {
                                  level: heading?.level,

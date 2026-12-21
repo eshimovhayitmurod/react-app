@@ -1,3 +1,4 @@
+import type { EditorEvents } from '@tiptap/core';
 import type {
    AutoFill,
    FocusEventHandler,
@@ -74,6 +75,13 @@ export interface MaskInputProps extends FormInputProps<HTMLInputElement> {
 }
 export interface TextareaProps extends FormInputProps<HTMLTextAreaElement> {
    maxLength?: number;
+}
+export interface EditorProps extends BaseInputProps<HTMLInputElement> {
+   onBlur?: (props: EditorEvents['blur']) => void;
+   onChange?: (value: string) => void;
+   onFocus?: (props: EditorEvents['focus']) => void;
+   placeholder?: string;
+   value?: string;
 }
 type FileInputBaseProps = BaseInputProps<HTMLInputElement> & {
    accept?: Record<string, string[]>;

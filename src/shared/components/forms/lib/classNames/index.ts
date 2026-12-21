@@ -1,6 +1,10 @@
 import clsx from 'clsx';
 // CONTAINER
-export const containerClass = (_options?: Record<string, unknown>) => clsx('');
+type containerType = { className?: string };
+export const containerClass = (props: containerType) => {
+   const className = props?.className;
+   return clsx('', className);
+};
 // ERROR
 export const errorClass = ({ size = 'md' }) => {
    return clsx('text-(--input-error-message-color) inline-block font-medium', {
