@@ -2,7 +2,7 @@ export { default as CheckboxInput } from './CheckboxInput';
 export { default as ColorInput } from './ColorInput';
 export { default as DateInput } from './DateInput';
 export { default as Editor } from './Editor';
-export { default as FileUploader } from './FileUploader';
+export { default as FileInput } from './FileInput';
 export { default as Label } from './Label';
 export { default as MaskInput } from './MaskInput';
 export { default as NumberInput } from './NumberInput';

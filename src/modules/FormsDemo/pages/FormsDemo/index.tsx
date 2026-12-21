@@ -4,7 +4,7 @@ import {
    ColorInput,
    DateInput,
    Editor,
-   FileUploader,
+   FileInput,
    Label,
    MaskInput,
    NumberInput,
@@ -64,7 +64,7 @@ const FormsDemo = () => {
    const [color, setColor] = useState('#3a79f3');
    const [date, setDate] = useState('');
    const [enabled, setEnabled] = useState(true);
-   const [files, setFiles] = useState<File[]>([]);
+   const [files, setFiles] = useState<File | null>(null);
    const [maskedId, setMaskedId] = useState('');
    const [notes, setNotes] = useState('');
    const [number, setNumber] = useState('125000');
@@ -370,10 +370,10 @@ const FormsDemo = () => {
                >
                   <div className='grid grid-cols-1 gap-5'>
                      <div className={fieldClass}>
-                        <FileUploader
+                        <FileInput
                            {...inputProps}
-                           maxFiles={3}
                            onChange={setFiles}
+                           // multiple={false}
                            value={files}
                         />
                      </div>
@@ -420,7 +420,7 @@ const FormsDemo = () => {
                            date,
                            disabled,
                            enabled,
-                           files: files.map(file => file.name),
+                           files: files,
                            inputSize,
                            maskedId,
                            loading,
