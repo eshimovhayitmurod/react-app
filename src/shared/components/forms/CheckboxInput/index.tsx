@@ -30,7 +30,7 @@ const CheckboxInput: FC<CheckboxInputProps> = memo(
       const __onChange = (event: ChangeEvent<HTMLInputElement>) => {
          if (disabled) return;
          const value = event.target.checked;
-         onChange?.(value, event ? { event } : undefined);
+         onChange?.(value, event);
       };
       return (
          <div className={containerClass(classNameOptions)}>

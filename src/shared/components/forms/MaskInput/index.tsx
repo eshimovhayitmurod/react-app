@@ -1,5 +1,5 @@
-import { FC, memo, useId, useMemo, useRef } from 'react';
-import { IMask, IMaskInput } from 'react-imask';
+import { FC, FocusEvent, memo, useId, useMemo, useRef, useState } from 'react';
+import { IMaskInput } from 'react-imask';
 import ClearButton from '../components/ClearButton';
 import ErrorMessage from '../components/ErrorMessage';
 import Spinner from '../components/Spinner';
@@ -29,12 +29,13 @@ const MaskInput: FC<MaskInputProps> = memo(
       placeholder = '',
       ref: innerRef,
       size = 'md',
-      type = 'tin',
+      type = 'phone',
       value = '',
    }) => {
       const errorId = useId();
       const ref = useRef(null);
       const currentRef = innerRef ? innerRef : ref;
+      const [lazy, setLazy] = useState(true);
       const hasSuffix = useMemo(
          () => !!loading || (!!clearable && !disabled && value),
          [loading, clearable, disabled, value],
@@ -47,13 +48,14 @@ const MaskInput: FC<MaskInputProps> = memo(
          loading: !!loading,
          size,
       };
-      const inputMode = useMemo(
-         () => (type === 'passport' && value?.length < 2 ? 'text' : 'numeric'),
-         [type, value],
-      );
       const newType = useMemo(
-         () => (maskTypesList.includes(type) ? type : 'tin'),
+         () => (maskTypesList.includes(type) ? type : 'phone'),
          [type],
+      );
+      const inputMode = useMemo(
+         () =>
+            newType === 'passport' && value?.length < 2 ? 'text' : 'numeric',
+         [newType, value],
       );
       const transform = useMemo(() => {
          const transform = maskTypes.find(
@@ -61,42 +63,54 @@ const MaskInput: FC<MaskInputProps> = memo(
          )?.transform;
          return transform;
       }, [newType]);
-      const mask = useMemo(() => {
-         const maskConfig =
-            maskTypes.find(type => type?.value === newType)?.mask ??
-            maskTypes[1].mask;
-         const masks = Array.isArray(maskConfig)
-            ? [...maskConfig]
-            : [{ mask: maskConfig }];
-         return new IMask.MaskedDynamic({ mask: masks });
+      const maskProps = useMemo(() => {
+         const maskConfig = maskTypes.find(
+            type => type?.value === newType,
+         )?.mask;
+         if (Array.isArray(maskConfig)) {
+            return {
+               mask: [...maskConfig],
+            };
+         }
+         return { mask: maskConfig ?? '' };
       }, [newType]);
       return (
          <div className={containerClass(classNameOptions)}>
             <div className={inputContainerClass(classNameOptions)}>
                <IMaskInput
+                  {...maskProps}
+                  {...(newType === 'phone'
+                     ? { lazy, placeholderChar: ' ' }
+                     : {})}
                   aria-describedby={error ? errorId : undefined}
                   aria-invalid={!!error}
                   aria-label={ariaLabel}
                   autoComplete={autoComplete}
                   className={inputClass(classNameOptions)}
                   data-cy={dataCY}
-                  disabled={disabled}
+                  disabled={!!disabled}
                   id={id}
                   inputMode={inputMode}
                   inputRef={currentRef}
-                  mask={mask}
                   name={name}
-                  onBlur={onBlur}
-                  onFocus={onFocus}
                   placeholder={placeholder}
                   type='text'
                   value={value}
+                  onBlur={(e: FocusEvent<HTMLInputElement>) => {
+                     setLazy(true);
+                     if (typeof onBlur === 'function') {
+                        onBlur(e);
+                     }
+                  }}
+                  onFocus={(e: FocusEvent<HTMLInputElement>) => {
+                     setLazy(false);
+                     if (typeof onFocus === 'function') {
+                        onFocus(e);
+                     }
+                  }}
                   onAccept={(value, _maskRef, event) => {
                      const inputValue = String(value);
-                     onChange?.(
-                        transform?.(inputValue) ?? inputValue,
-                        event ? { event } : undefined,
-                     );
+                     onChange?.(transform?.(inputValue) ?? inputValue, event);
                   }}
                />
                {hasSuffix && (

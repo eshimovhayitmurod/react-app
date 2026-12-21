@@ -10,7 +10,6 @@ import {
    NumberInput,
    OTPInput,
    PasswordInput,
-   PhoneInput,
    Select,
    SwitchInput,
    Textarea,
@@ -61,6 +60,7 @@ const FormsDemo = () => {
    const [disabled, setDisabled] = useState(false);
    const [inputSize, setInputSize] =
       useState<(typeof inputSizes)[number]['value']>('md');
+   const [checked, setChecked] = useState(false);
    const [color, setColor] = useState('#3a79f3');
    const [date, setDate] = useState('');
    const [enabled, setEnabled] = useState(true);
@@ -70,11 +70,9 @@ const FormsDemo = () => {
    const [number, setNumber] = useState('125000');
    const [otp, setOtp] = useState('');
    const [password, setPassword] = useState('Parol123!');
-   const [phone, setPhone] = useState('');
    const [selected, setSelected] = useState<SelectValue>(options[0]);
    const [text, setText] = useState('Demo matn');
    const [time, setTime] = useState('09:30:00');
-   const [checked, setChecked] = useState(false);
    const [selectedMany, setSelectedMany] = useState<SelectValue>([
       options[1],
       options[2],
@@ -281,21 +279,9 @@ const FormsDemo = () => {
                            {...inputProps}
                            id='demo-mask'
                            onChange={setMaskedId}
-                           placeholder='14 ta raqam'
-                           type='pinfl'
+                           placeholder='Telefon raqam'
                            value={maskedId}
-                        />
-                     </div>
-                     <div className={fieldClass}>
-                        <Label htmlFor='demo-phone' size={inputSize}>
-                           PhoneInput
-                        </Label>
-                        <PhoneInput
-                           {...inputProps}
-                           id='demo-phone'
-                           onChange={setPhone}
-                           placeholder='+998 ('
-                           value={phone}
+                           type='card-expire'
                         />
                      </div>
                      <div className='grid min-w-0 col-span-1 sm:col-span-2 lg:col-span-3 gap-1'>
@@ -442,7 +428,6 @@ const FormsDemo = () => {
                            number,
                            otp,
                            password,
-                           phone,
                            selected: selectedLabel(selected),
                            selectedMany: selectedLabel(selectedMany),
                            text,

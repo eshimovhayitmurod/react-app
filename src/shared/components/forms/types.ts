@@ -25,7 +25,7 @@ type FormChangeEvent<TElement extends HTMLElement = HTMLInputElement> =
 export type FormChangeHandler<
    TValue,
    TElement extends HTMLElement = HTMLInputElement,
-> = (value: TValue, options?: { event: FormChangeEvent<TElement> }) => void;
+> = (value: TValue, event?: FormChangeEvent<TElement>) => void;
 export type InputChangeHandler<
    TElement extends HTMLElement = HTMLInputElement,
 > = FormChangeHandler<string, TElement>;

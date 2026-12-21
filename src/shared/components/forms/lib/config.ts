@@ -5,6 +5,16 @@ type MaskConfig = {
 };
 export const maskTypes = [
    {
+      mask: '+998 (00) 000 00 00',
+      value: 'phone',
+      transform: value => {
+         const cleaned = value.replace(/\D/g, '');
+         const newValue =
+            cleaned === '998' ? '' : value.replace(/\)|\(| /g, '');
+         return newValue;
+      },
+   },
+   {
       mask: '00000000000000000000',
       transform: value => value,
       value: 'account',

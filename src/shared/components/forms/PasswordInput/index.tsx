@@ -63,7 +63,7 @@ const PasswordInput: FC<CommonInputProps> = memo(
                   id={id}
                   name={name}
                   onBlur={onBlur}
-                  onChange={event => onChange?.(event.target.value, { event })}
+                  onChange={event => onChange?.(event.target.value, event)}
                   onFocus={onFocus}
                   placeholder={placeholder}
                   ref={currentRef}

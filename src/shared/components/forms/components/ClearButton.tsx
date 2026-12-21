@@ -9,7 +9,7 @@ interface ClearButtonProps {
 const ClearButton = memo(({ onChange, ref }: ClearButtonProps) => {
    const onClick = useCallback(
       (event: MouseEvent<HTMLButtonElement>) => {
-         onChange?.('', { event: event.nativeEvent });
+         onChange?.('', event.nativeEvent);
          if (ref && typeof ref !== 'function') {
             ref.current?.focus();
          }

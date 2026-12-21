@@ -8,7 +8,6 @@ export { default as MaskInput } from './MaskInput';
 export { default as NumberInput } from './NumberInput';
 export { default as OTPInput } from './OTPInput';
 export { default as PasswordInput } from './PasswordInput';
-export { default as PhoneInput } from './PhoneInput';
 export { default as Select } from './Select';
 export { default as SwitchInput } from './SwitchInput';
 export { default as Textarea } from './Textarea';

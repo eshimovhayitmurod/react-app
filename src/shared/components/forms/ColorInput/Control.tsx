@@ -79,7 +79,7 @@ const Control = ({
                placeholder={placeholder}
                value={value}
                onAccept={(value, _maskRef, event) => {
-                  onChange?.(String(value), event ? { event } : undefined);
+                  onChange?.(String(value), event);
                }}
                onBlur={(event: FocusEvent<HTMLInputElement>) => {
                   const value = event?.target?.value;
@@ -91,7 +91,7 @@ const Control = ({
                           : value?.length >= 4
                             ? value.slice(0, 4)
                             : '';
-                  onChange?.(newValue, { event });
+                  onChange?.(newValue, event);
                   if (typeof onBlur === 'function') {
                      onBlur(event);
                   }

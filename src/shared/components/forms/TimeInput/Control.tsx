@@ -109,7 +109,7 @@ const Control = ({
                type='text'
                value={value}
                onAccept={(value, _maskRef, event) => {
-                  onChange?.(String(value), event ? { event } : undefined);
+                  onChange?.(String(value), event);
                }}
             />
             <div className={dropdownTriggerClass(classNameOptions)}>

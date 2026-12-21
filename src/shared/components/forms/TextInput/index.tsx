@@ -60,7 +60,7 @@ const TextInput: FC<TextInputProps> = memo(
                   maxLength={maxLength}
                   name={name}
                   onBlur={onBlur}
-                  onChange={event => onChange?.(event.target.value, { event })}
+                  onChange={event => onChange?.(event.target.value, event)}
                   onFocus={onFocus}
                   placeholder={placeholder}
                   ref={currentRef}

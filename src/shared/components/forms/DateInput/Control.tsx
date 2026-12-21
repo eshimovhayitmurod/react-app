@@ -138,10 +138,10 @@ const Control = ({
                            : minDate !== undefined && inputDate < minDate
                              ? new Date(minDate).toISOString().slice(0, 10)
                              : input;
-                     onChange?.(newValue, event ? { event } : undefined);
+                     onChange?.(newValue, event);
                      return;
                   } else {
-                     onChange?.(input, event ? { event } : undefined);
+                     onChange?.(input, event);
                   }
                }}
             />

@@ -63,7 +63,7 @@ const NumberInput: FC<NumberInputProps> = memo(
             const value = String(
                parseNumberInputValue(event.target.value, { scale, min, max }),
             );
-            onChange?.(value, { event });
+            onChange?.(value, event);
          },
          [onChange, min, max, scale],
       );
@@ -72,7 +72,7 @@ const NumberInput: FC<NumberInputProps> = memo(
             const value = event.target.value;
             const newValue = normalizeNumberInputString(value);
             if (value !== newValue && normalizeOnBlur) {
-               onChange?.(newValue, { event });
+               onChange?.(newValue, event);
             }
             if (typeof onBlur === 'function') {
                onBlur(event);

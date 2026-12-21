@@ -26,7 +26,7 @@ const SwitchInput: FC<SwitchInputProps> = memo(
          size,
       };
       const __onChange = (event: ChangeEvent<HTMLInputElement>) => {
-         onChange?.(event.target.checked, { event });
+         onChange?.(event.target.checked, event);
       };
       return (
          <div className={containerClass(classNameOptions)}>
