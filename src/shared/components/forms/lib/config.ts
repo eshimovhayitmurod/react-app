@@ -40,7 +40,7 @@ export const maskTypes = [
       value: 'pinfl',
    },
    {
-      mask: '00/00',
+      mask: 'MM/00',
       transform: value => value,
       value: 'card-expire',
    },

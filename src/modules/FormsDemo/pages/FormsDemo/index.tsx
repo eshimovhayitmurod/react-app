@@ -281,7 +281,7 @@ const FormsDemo = () => {
                            onChange={setMaskedId}
                            placeholder='Telefon raqam'
                            value={maskedId}
-                           type='card-expire'
+                           type='phone'
                         />
                      </div>
                      <div className='grid min-w-0 col-span-1 sm:col-span-2 lg:col-span-3 gap-1'>

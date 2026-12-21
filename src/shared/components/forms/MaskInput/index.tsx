@@ -1,5 +1,5 @@
 import { FC, FocusEvent, memo, useId, useMemo, useRef, useState } from 'react';
-import { IMaskInput } from 'react-imask';
+import { IMask, IMaskInput } from 'react-imask';
 import ClearButton from '../components/ClearButton';
 import ErrorMessage from '../components/ErrorMessage';
 import Spinner from '../components/Spinner';
@@ -79,6 +79,21 @@ const MaskInput: FC<MaskInputProps> = memo(
             <div className={inputContainerClass(classNameOptions)}>
                <IMaskInput
                   {...maskProps}
+                  {...(newType === 'card-expire'
+                     ? {
+                          autofix: true,
+                          overwrite: true,
+                          placeholderChar: '',
+                          blocks: {
+                             MM: {
+                                from: 1,
+                                mask: IMask.MaskedRange,
+                                maxLength: 2,
+                                to: 12,
+                             },
+                          },
+                       }
+                     : {})}
                   {...(newType === 'phone'
                      ? { lazy, placeholderChar: ' ' }
                      : {})}
