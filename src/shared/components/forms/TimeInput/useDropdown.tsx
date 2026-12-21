@@ -51,7 +51,7 @@ const useDropdown = ({ disabled = false, listRef }: TimeDropdownProps) => {
       loop: false,
       onNavigate: setActiveIndex,
       selectedIndex: null,
-      virtual: false,
+      virtual: true,
    });
    const { getReferenceProps, getFloatingProps, getItemProps } =
       useInteractions([click, dismiss, role, listNavigation]);
