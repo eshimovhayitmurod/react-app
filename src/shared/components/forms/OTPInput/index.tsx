@@ -137,6 +137,7 @@ const OTPInput: FC<OTPInputProps> = memo(
                   error={error}
                   index={index}
                   inputRefs={inputRefs}
+                  key={index}
                   name={name}
                   onChange={__onChange}
                   onFocus={onFocus}

@@ -1,10 +1,30 @@
 import { prettyFileSize } from '@shared/helpers/prettyData';
-import { FC, memo, useCallback, useId, useMemo } from 'react';
+import {
+   FC,
+   memo,
+   useCallback,
+   useId,
+   useMemo,
+   type Ref,
+   type RefCallback,
+} from 'react';
 import { useDropzone } from 'react-dropzone';
 import { useTranslation } from 'react-i18next';
 import ErrorMessage from '../components/ErrorMessage';
 import Upload from '../Icons/Upload';
 import { containerClass } from '../lib/classNames';
+import {
+   fileListClass,
+   imageListClass,
+   uploaderClass,
+   uploaderDescriptionText,
+   uploaderGridClass,
+   uploaderGridContainer,
+   uploaderGridContent,
+   uploaderIconClass,
+   uploaderMainTextClass,
+   uploaderWrapperClass,
+} from '../lib/classNames/file';
 import { FileInputProps } from '../types';
 import FileItem from './FileItem';
 import ImageItem from './ImageItem';
@@ -74,12 +94,42 @@ const FileInput: FC<FileInputProps> = memo(
          maxFiles: effectiveMaxFiles,
          maxSize,
          minSize,
-         multiple,
+         multiple: !!multiple && maxFiles > 1,
          onDrop,
          onDropRejected: (e: unknown) => {
             console.log('Rejected files:', e);
          },
       });
+      const { dropzoneRef: inputRef, ...inputProps } = getInputProps({
+         refKey: 'dropzoneRef',
+      }) as ReturnType<typeof getInputProps> & {
+         dropzoneRef: Ref<HTMLInputElement>;
+      };
+      const setInputRef = useCallback<RefCallback<HTMLInputElement>>(
+         (node: HTMLInputElement | null) => {
+            if (typeof inputRef === 'function') {
+               inputRef(node);
+            } else if (inputRef) {
+               inputRef.current = node;
+            }
+            if (typeof ref === 'function') {
+               const cleanup = ref(node);
+               if (cleanup) {
+                  return () => {
+                     cleanup();
+                     if (typeof inputRef === 'function') {
+                        inputRef(null);
+                     } else if (inputRef) {
+                        inputRef.current = null;
+                     }
+                  };
+               }
+            } else if (ref) {
+               ref.current = node;
+            }
+         },
+         [inputRef, ref],
+      );
       const hasValue = useMemo(
          () => memoizedValue?.length > 0,
          [memoizedValue],
@@ -89,56 +139,48 @@ const FileInput: FC<FileInputProps> = memo(
          const allowedFormats = Object.values(accept || {}).join(', ');
          return allowedFormats;
       }, [accept]);
-      const uploaderClass = useMemo(() => {
-         const baseClass =
-            'focus:outline-none min-h-[250px] flex items-center justify-center border-2 border-(--file-uploader-border-color) border-dashed rounded-xl p-6 text-center';
-         const errorClass = isError
-            ? 'border-(--file-uploader-border-error-color)'
-            : '';
-         const activeClass = isDragActive
-            ? 'bg-(--file-uploader-active-bg-color) border-(--file-uploader-border-focus-color)!'
-            : '';
-         const disabledClass = isDisabled
-            ? 'opacity-50 cursor-not-allowed'
-            : 'cursor-pointer hover:bg-(--file-uploader-active-bg-color) hover:border-(--file-uploader-border-focus-color) focus:bg-(--file-uploader-active-bg-color) focus:border-(--file-uploader-border-focus-color)';
-         const uploaderClass = `${baseClass} ${errorClass} ${activeClass} ${disabledClass}`;
-         return uploaderClass;
-      }, [isDisabled, isError, isDragActive]);
       return (
          <div className={containerClass()}>
-            <div className='grid grid-cols-1 gap-1'>
-               <div className='border border-(--file-uploader-border-color) rounded-[14px] p-2'>
-                  <div className='grid grid-cols-1 gap-2'>
-                     <div {...getRootProps()} className={uploaderClass}>
+            <div className={uploaderGridContainer()}>
+               <div className={uploaderWrapperClass()}>
+                  <div className={uploaderGridClass()}>
+                     <div
+                        {...getRootProps()}
+                        className={uploaderClass({
+                           active: isDragActive,
+                           disabled: isDisabled,
+                           error: isError,
+                        })}
+                     >
                         <input
-                           {...getInputProps()}
+                           {...inputProps}
                            aria-describedby={error ? errorId : undefined}
                            aria-label={ariaLabel}
                            data-cy={dataCY}
                            id={id}
                            name={name}
-                           ref={ref}
+                           ref={setInputRef}
                         />
                         <div className='font-medium'>
                            {isDragActive ? (
-                              <p className='text-[20px] text-(--file-uploader-main-text-color)'>
+                              <p className={uploaderMainTextClass()}>
                                  {t('file_uploader.drop_here')}
                               </p>
                            ) : (
-                              <div className='grid grid-cols-1 gap-2'>
-                                 <div className='flex items-center justify-center text-(--file-uploader-subtitle-color) pb-3'>
+                              <div className={uploaderGridContent()}>
+                                 <div className={uploaderIconClass()}>
                                     <Upload />
                                  </div>
-                                 <p className='text-[20px] text-(--file-uploader-main-text-color)'>
+                                 <p className={uploaderMainTextClass()}>
                                     {t('file_uploader.click_or_drop')}
                                  </p>
-                                 <p className='text-(--file-uploader-subtitle-color) text-[13px]'>
+                                 <p className={uploaderDescriptionText()}>
                                     {t('file_uploader.max_size', {
                                        size: maxFileSize,
                                     })}
                                  </p>
                                  {accept && (
-                                    <p className='text-(--file-uploader-subtitle-color) text-[13px]'>
+                                    <p className={uploaderDescriptionText()}>
                                        {t('file_uploader.allowed_formats', {
                                           formats: allowedFormats,
                                        })}
@@ -149,7 +191,7 @@ const FileInput: FC<FileInputProps> = memo(
                         </div>
                      </div>
                      {hasValue && preview === 'image' && (
-                        <ul className='grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5'>
+                        <ul className={imageListClass()}>
                            {memoizedValue.map((file, index) => (
                               <ImageItem
                                  file={file}
@@ -164,7 +206,7 @@ const FileInput: FC<FileInputProps> = memo(
                      )}
                      {hasValue && preview === 'list' && (
                         <div>
-                           <ul className='grid grid-cols-1 gap-2'>
+                           <ul className={fileListClass()}>
                               {memoizedValue.map((file, index) => (
                                  <FileItem
                                     isEnabled={!disabled}
