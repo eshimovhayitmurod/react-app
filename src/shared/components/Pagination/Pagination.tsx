@@ -1,6 +1,6 @@
 import clsx from 'clsx';
-import { useMemo } from 'react';
-import type { PaginationProps } from './types';
+import { FC, useMemo } from 'react';
+import { PaginationProps } from './types';
 const prevNextClass = () => {
    return clsx(
       `disabled:cursor-not-allowed! flex items-center rounded-xl text-[15px] font-medium h-11 justify-center w-11`,
@@ -19,14 +19,14 @@ const pageClass = ({ item, page }: { item: number; page: number }) => {
       }`,
    );
 };
-const Pagination = ({
+const Pagination: FC<PaginationProps> = ({
    disabled = false,
    onChange,
    page = 1,
    page_size = 1,
    perViewCount = 5,
    totalItemsCount = 1,
-}: PaginationProps) => {
+}) => {
    const pages = useMemo(() => {
       const allPagesCount = Math.ceil(totalItemsCount / page_size);
       const viewCount = Math.min(allPagesCount, perViewCount);

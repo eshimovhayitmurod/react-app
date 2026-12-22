@@ -1,17 +1,13 @@
 import { Select as AppSelect } from '@shared/components/forms';
-import { useMemo } from 'react';
-import type { PaginationProps } from './types';
-type PageSizeProps = Pick<
-   PaginationProps,
-   'disabled' | 'onChange' | 'page' | 'page_size' | 'totalItemsCount'
->;
-const PageSize = ({
+import { FC, useMemo } from 'react';
+import { PageSizeProps } from './types';
+const PageSize: FC<PageSizeProps> = ({
    disabled = false,
    onChange,
    page = 1,
    page_size = 1,
    totalItemsCount = 1,
-}: PageSizeProps) => {
+}) => {
    const value = useMemo(() => {
       const value = { label: String(page_size), value: page_size };
       return value;
