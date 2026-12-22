@@ -1,10 +1,12 @@
 import sanitizeHtml from '@shared/helpers/sanitizeHtml';
 import { RootStateType } from '@shared/store';
-import { memo, useEffect, useRef } from 'react';
+import { FC, memo, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
-type HTMLViewerProps = { html?: string };
-const HTMLViewer = memo(({ html = '' }: HTMLViewerProps) => {
+export interface HTMLViewerProps {
+   html?: string;
+}
+const HTMLViewer: FC<HTMLViewerProps> = memo(({ html = '' }) => {
    const { t } = useTranslation('common');
    const iframeRef = useRef<HTMLIFrameElement>(null);
    const theme = useSelector((state: RootStateType) => state.ui.theme);

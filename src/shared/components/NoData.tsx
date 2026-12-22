@@ -1,13 +1,13 @@
 import { Empty } from '@assets/icons';
-import { memo, ReactElement, useMemo } from 'react';
+import { FC, memo, ReactElement, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-interface NoDataProps {
+export interface NoDataProps {
    backButton?: ReactElement | null;
    description?: string | undefined | null;
    title?: string | undefined | null;
 }
-const NoData = memo(({ backButton, description, title }: NoDataProps) => {
+const NoData: FC<NoDataProps> = memo(({ backButton, description, title }) => {
    const { t } = useTranslation('common');
    const memoizedTitle = useMemo(() => {
       const memoizedTitle =

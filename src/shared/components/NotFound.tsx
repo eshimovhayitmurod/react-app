@@ -1,11 +1,11 @@
-import { memo, ReactElement } from 'react';
+import { FC, memo, ReactElement } from 'react';
 import NoData from './NoData';
-interface NoDataProps {
+export interface NotFoundProps {
    backButton?: ReactElement;
    description?: string;
    title?: string;
 }
-const NotFound = memo((props: NoDataProps) => (
+const NotFound: FC<NotFoundProps> = memo(props => (
    <section className='main-card-box'>
       <NoData {...props} />
    </section>

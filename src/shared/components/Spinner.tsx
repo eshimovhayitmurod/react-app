@@ -1,4 +1,4 @@
-import { memo } from 'react';
+import { FC, memo } from 'react';
 export type SpinnerSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 const sizeMap: Record<SpinnerSize, { dimension: number; borderWidth: number }> =
    {
@@ -8,10 +8,10 @@ const sizeMap: Record<SpinnerSize, { dimension: number; borderWidth: number }> =
       lg: { dimension: 32, borderWidth: 4 },
       xl: { dimension: 40, borderWidth: 4 },
    };
-type SpinnerProps = {
+export interface SpinnerProps {
    size?: SpinnerSize;
-};
-const Spinner = memo(({ size = 'lg' }: SpinnerProps) => (
+}
+const Spinner: FC<SpinnerProps> = memo(({ size = 'lg' }) => (
    <div
       className='rounded-[50%] cursor-wait relative'
       style={{

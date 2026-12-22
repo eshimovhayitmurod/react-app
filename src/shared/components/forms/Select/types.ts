@@ -1,4 +1,5 @@
 import type { ComponentType, HTMLAttributes } from 'react';
+import { FormControlSize } from '../types';
 export type SelectOption = {
    disabled?: boolean;
    label?: string;
@@ -52,10 +53,10 @@ export type SelectProps = {
    onFocus?: () => void;
    options?: SelectOption[];
    placeholder?: string;
-   renderOptionType?: 'default' | 'sign' | 'custom';
+   renderOptionType?: 'default' | 'custom';
    searchPlaceholder?: string;
    searchable?: boolean;
-   size?: 'sm' | 'md' | 'lg';
+   size?: FormControlSize;
    type?: 'select' | 'autocomplete';
    url?: string | ((filter: SelectFilter) => string);
    value?: SelectValue;
